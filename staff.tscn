@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://npc.tscn" id="1_npc"]
+[ext_resource type="Texture2D" path="res://asset/animation/Staff/WALK/tampak depan/CHR_STAFF_tampakdepan_1.png" id="2_staff"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_staff"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_staff")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Staff" instance=ExtResource("1_npc")]
+npc_name = "Staff"
+dialogue = "Halo! Ada yang bisa saya bantu?"
+tint = Color(1, 1, 1, 1)
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+position = Vector2(8.5, -132)
+scale = Vector2(1.1308, 1.1308)
+sprite_frames = SubResource("SpriteFrames_staff")

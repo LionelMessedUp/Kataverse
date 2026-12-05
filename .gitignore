@@ -1,0 +1,22 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot export/build output
+/build/
+/export/
+
+# Imported translations (generated from CSV)
+*.translation
+
+# C# / Mono (jika nanti dipakai)
+.mono/
+data_*/
+mono_crash.*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

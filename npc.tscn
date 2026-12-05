@@ -1,0 +1,84 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://asset/animation/MC/walk_normalized/front/walk_0.png" id="1_idle"]
+[ext_resource type="Script" path="res://npc.gd" id="2_npc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_npc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_idle")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_npc"]
+radius = 86.0
+height = 296.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_npc"]
+radius = 180.0
+
+[node name="NPC" type="CharacterBody2D" groups=["npc"]]
+motion_mode = 1
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_npc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -176)
+scale = Vector2(0.49, 0.49)
+modulate = Color(0.75, 0.88, 1, 1)
+sprite_frames = SubResource("SpriteFrames_npc")
+animation = &"idle"
+autoplay = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -132)
+shape = SubResource("CapsuleShape2D_npc")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+position = Vector2(0, -132)
+shape = SubResource("CircleShape2D_npc")
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -100.0
+offset_top = -338.0
+offset_right = 100.0
+offset_bottom = -298.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "NPC"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -180.0
+offset_top = -392.0
+offset_right = 180.0
+offset_bottom = -348.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Tekan E untuk bicara"
+horizontal_alignment = 1
+
+[node name="DialogueLabel" type="Label" parent="."]
+visible = false
+offset_left = -280.0
+offset_top = -470.0
+offset_right = 280.0
+offset_bottom = -400.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+text = "Halo!"
+horizontal_alignment = 1
+autowrap_mode = 2
