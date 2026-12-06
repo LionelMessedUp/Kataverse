@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cggg6b01ah4mf"]
+
+[ext_resource type="Texture2D" uid="uid://16dx5b7frfps" path="res://asset/animation/MC woman/walk/front/walk_00.png" id="1_wf00"]
+[ext_resource type="Texture2D" uid="uid://de848c6tykbxb" path="res://asset/animation/MC woman/walk/front/walk_00_flip.png" id="2_wf00f"]
+[ext_resource type="Texture2D" uid="uid://c2isvlxfb3isw" path="res://asset/animation/MC woman/walk/front/walk_01.png" id="3_wf01"]
+[ext_resource type="Texture2D" uid="uid://b6bogdbx2mrsq" path="res://asset/animation/MC woman/walk/front/walk_01_flip.png" id="4_wf01f"]
+[ext_resource type="Texture2D" uid="uid://cg40a05ssagyi" path="res://asset/animation/MC woman/walk/front/walk_02.png" id="5_wf02"]
+[ext_resource type="Script" uid="uid://bcq23e8dqou5r" path="res://mc.gd" id="6_mc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_agusfront"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wf00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wf00f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wf01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wf01f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wf02")
+}],
+"loop": 1,
+"name": &"walk_front",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agusfront"]
+radius = 86.0
+height = 296.0
+
+[node name="agus_front" type="CharacterBody2D"]
+motion_mode = 1
+collision_mask = 3
+script = ExtResource("6_mc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(566, 311)
+shape = SubResource("CapsuleShape2D_agusfront")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(566, 311)
+sprite_frames = SubResource("SpriteFrames_agusfront")
+animation = &"walk_front"

@@ -1,7 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://asset/animation/MC/walk_normalized/front/walk_0.png" id="1_idle"]
-[ext_resource type="Script" path="res://npc.gd" id="2_npc"]
+[ext_resource type="Texture2D" uid="uid://biljuy3rj81sv" path="res://asset/animation/MC man/walk_normalized/front/walk_0.png" id="1_idle"]
+[ext_resource type="Script" uid="uid://b28t33wsyxy3i" path="res://npc.gd" id="2_npc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_npc"]
 animations = [{

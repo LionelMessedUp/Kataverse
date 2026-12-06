@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://cggg6b01ah4me"]
+
+[ext_resource type="Texture2D" uid="uid://dym26yhs5my6y" path="res://asset/animation/MC woman/walk/back/walk_00.png" id="1_7b3r4"]
+[ext_resource type="Texture2D" uid="uid://4sv8p678xiqj" path="res://asset/animation/MC woman/walk/back/walk_00_flip.png" id="2_rkepp"]
+[ext_resource type="Texture2D" uid="uid://dp7rn1rv28m2l" path="res://asset/animation/MC woman/walk/back/walk_01.png" id="3_emmnh"]
+[ext_resource type="Texture2D" uid="uid://cxsstyqobelxm" path="res://asset/animation/MC woman/walk/back/walk_01_flip.png" id="4_rc4xj"]
+[ext_resource type="Texture2D" uid="uid://cu2mqmjly71r0" path="res://asset/animation/MC woman/walk/back/walk_02.png" id="5_ayl51"]
+[ext_resource type="Script" uid="uid://bcq23e8dqou5r" path="res://mc.gd" id="6_mc"]
+[ext_resource type="Texture2D" uid="uid://16dx5b7frfps" path="res://asset/animation/MC woman/walk/front/walk_00.png" id="7_f00"]
+[ext_resource type="Texture2D" uid="uid://de848c6tykbxb" path="res://asset/animation/MC woman/walk/front/walk_00_flip.png" id="8_f00f"]
+[ext_resource type="Texture2D" uid="uid://c2isvlxfb3isw" path="res://asset/animation/MC woman/walk/front/walk_01.png" id="9_f01"]
+[ext_resource type="Texture2D" uid="uid://b6bogdbx2mrsq" path="res://asset/animation/MC woman/walk/front/walk_01_flip.png" id="10_f01f"]
+[ext_resource type="Texture2D" uid="uid://cg40a05ssagyi" path="res://asset/animation/MC woman/walk/front/walk_02.png" id="11_f02"]
+[ext_resource type="Texture2D" uid="uid://cewdtvkelccpu" path="res://asset/animation/MC woman/walk/left/walk_00.png" id="12_l00"]
+[ext_resource type="Texture2D" uid="uid://c3v7e3u7xhmus" path="res://asset/animation/MC woman/walk/left/walk_01.png" id="13_l01"]
+[ext_resource type="Texture2D" uid="uid://cq5f2cpgkvr8s" path="res://asset/animation/MC woman/walk/left/walk_02.png" id="14_l02"]
+[ext_resource type="Texture2D" uid="uid://cx0g3s2v7yrm3" path="res://asset/animation/MC woman/walk/left/walk_03.png" id="15_l03"]
+[ext_resource type="Texture2D" uid="uid://cb0p1vc6w3msh" path="res://asset/animation/MC woman/walk/left/walk_04.png" id="16_l04"]
+[ext_resource type="Texture2D" uid="uid://dr8o2ok53m6eo" path="res://asset/animation/MC woman/walk/right/walk_00.png" id="17_r00"]
+[ext_resource type="Texture2D" uid="uid://b7tmy0d2x8dtm" path="res://asset/animation/MC woman/walk/right/walk_01.png" id="18_r01"]
+[ext_resource type="Texture2D" uid="uid://i6jrag04f38p" path="res://asset/animation/MC woman/walk/right/walk_02.png" id="19_r02"]
+[ext_resource type="Texture2D" uid="uid://cst7ybu33uha4" path="res://asset/animation/MC woman/walk/right/walk_03.png" id="20_r03"]
+[ext_resource type="Texture2D" uid="uid://b3hw6ggyoe5ph" path="res://asset/animation/MC woman/walk/right/walk_04.png" id="21_r04"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4qnc4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7b3r4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rkepp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_emmnh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rc4xj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ayl51")
+}],
+"loop": 1,
+"name": &"walk_back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_f00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_f00f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_f01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_f01f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_f02")
+}],
+"loop": 1,
+"name": &"walk_front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_l00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_l01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_l02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_l03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_l04")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_r00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_r01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_r02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_r03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_r04")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agus"]
+radius = 86.0
+height = 296.0
+
+[node name="agus" type="CharacterBody2D" unique_id=888408299]
+motion_mode = 1
+collision_mask = 3
+script = ExtResource("6_mc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1280977592]
+position = Vector2(566, 311)
+shape = SubResource("CapsuleShape2D_agus")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1280977593]
+position = Vector2(566, 311)
+scale = Vector2(0.7903226, 0.7903226)
+sprite_frames = SubResource("SpriteFrames_4qnc4")
+animation = &"walk_back"

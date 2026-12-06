@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bbo4ophekmxi8"]
+
+[ext_resource type="Texture2D" uid="uid://rki72npadl1" path="res://asset/variation/PRP-10_Props_FlowerPot_VarianA.png" id="1_fpa"]
+[ext_resource type="Texture2D" uid="uid://74d3at1j3vh7" path="res://asset/variation/PRP-10_Props_FlowerPot_VarianB.png" id="2_fpb"]
+[ext_resource type="Texture2D" uid="uid://boni00tdcrjqo" path="res://asset/variation/PRP-10_Props_FlowerPot_VarianC.png" id="3_fpc"]
+[ext_resource type="Texture2D" uid="uid://dqvbhj23b8r1v" path="res://asset/variation/Props_RakBuku_VarianA.png" id="4_rba"]
+[ext_resource type="Texture2D" uid="uid://iw6sexvmb2jy" path="res://asset/variation/Props_RakBuku_VarianB.png" id="5_rbb"]
+[ext_resource type="Texture2D" uid="uid://1mr1w33jymwt" path="res://asset/variation/Props_RakBuku_VarianC.png" id="6_rbc"]
+
+[node name="VariationShowcase" type="Node2D" unique_id=973710168]
+
+[node name="Background" type="ColorRect" parent="." unique_id=556244357]
+z_index = -10
+offset_left = -4096.0
+offset_top = -4096.0
+offset_right = 4096.0
+offset_bottom = 4096.0
+color = Color(0.960784, 0.94902, 0.862745, 1)
+
+[node name="LabelAlami" type="Label" parent="." unique_id=1559400385]
+offset_left = -1400.0
+offset_top = -560.0
+offset_right = 200.0
+offset_bottom = -500.0
+theme_override_colors/font_color = Color(0.16, 0.12, 0.09, 1)
+theme_override_font_sizes/font_size = 28
+text = "Objek Alami - Tanaman Hias PRP-10 : VarianA | VarianB | VarianC"
+
+[node name="LabelBuatan" type="Label" parent="." unique_id=542268749]
+offset_left = 400.0
+offset_top = -560.0
+offset_right = 2000.0
+offset_bottom = -500.0
+theme_override_colors/font_color = Color(0.16, 0.12, 0.09, 1)
+theme_override_font_sizes/font_size = 28
+text = "Objek Buatan - Rak Buku PRP-09 : VarianA | VarianB | VarianC"
+
+[node name="FlowerPotA" type="Sprite2D" parent="." unique_id=73530546]
+position = Vector2(-1000, 0)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("1_fpa")
+
+[node name="FlowerPotB" type="Sprite2D" parent="." unique_id=1815148887]
+position = Vector2(-500, 0)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("2_fpb")
+
+[node name="FlowerPotC" type="Sprite2D" parent="." unique_id=701171817]
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("3_fpc")
+
+[node name="RakBukuA" type="Sprite2D" parent="." unique_id=2044366813]
+position = Vector2(600, 0)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("4_rba")
+
+[node name="RakBukuB" type="Sprite2D" parent="." unique_id=224815464]
+position = Vector2(1100, 0)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("5_rbb")
+
+[node name="RakBukuC" type="Sprite2D" parent="." unique_id=1634368338]
+position = Vector2(1600, 0)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("6_rbc")
