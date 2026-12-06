@@ -40,6 +40,9 @@ func _update_animation(input_vector: Vector2) -> void:
 	else:
 		animation = ANIM_FRONT if input_vector.y > 0.0 else ANIM_BACK
 
+	if not animated_sprite.sprite_frames.has_animation(animation):
+		return
+
 	if animated_sprite.animation != animation:
 		animated_sprite.animation = animation
 

@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://test_movement.gd" id="1_test"]
 [ext_resource type="PackedScene" uid="uid://d30ebo7uakvax" path="res://character_body_2d.tscn" id="2_mc"]
 [ext_resource type="PackedScene" path="res://guru.tscn" id="3_guru"]
 [ext_resource type="PackedScene" path="res://staff.tscn" id="4_staff"]
+[ext_resource type="PackedScene" path="res://mc_woman.tscn" id="5_mcwoman"]
 
 [node name="TestMovement" type="Node2D"]
 script = ExtResource("1_test")
@@ -17,6 +18,9 @@ color = Color(0.070588, 0.082353, 0.109804, 1)
 z_index = -10
 
 [node name="MC" parent="." instance=ExtResource("2_mc")]
+
+[node name="MCWoman" parent="." instance=ExtResource("5_mcwoman")]
+position = Vector2(-400, 0)
 
 [node name="Guru" parent="." instance=ExtResource("3_guru")]
 position = Vector2(900, 389)
