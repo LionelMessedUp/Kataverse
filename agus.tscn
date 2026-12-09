@@ -106,20 +106,21 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agus"]
-radius = 86.0
-height = 296.0
+radius = 48.0
+height = 220.0
 
 [node name="agus" type="CharacterBody2D" unique_id=888408299]
+scale = Vector2(0.45, 0.45)
 motion_mode = 1
 collision_mask = 3
 script = ExtResource("6_mc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1280977592]
-position = Vector2(566, 311)
+position = Vector2(0, -65)
 shape = SubResource("CapsuleShape2D_agus")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1280977593]
-position = Vector2(566, 311)
-scale = Vector2(0.7903226, 0.7903226)
+position = Vector2(0, -65)
+scale = Vector2(0.45, 0.45)
 sprite_frames = SubResource("SpriteFrames_4qnc4")
 animation = &"walk_back"

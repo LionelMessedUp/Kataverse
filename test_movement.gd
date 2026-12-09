@@ -10,13 +10,60 @@ const MAJOR_GRID_COLOR := Color(1.0, 1.0, 1.0, 0.14)
 const AXIS_COLOR := Color(0.35, 0.85, 1.0, 0.5)
 
 @onready var mc: CharacterBody2D = $MC
-@onready var visual: AnimatedSprite2D = $MC/AnimatedSprite2D
+@onready var mc_woman: CharacterBody2D = $MCWoman
+@onready var mc_collision: CollisionShape2D = $MC/CollisionShape2D
+@onready var mc_woman_collision: CollisionShape2D = $MCWoman/CollisionShape2D
+@onready var mc_visual: AnimatedSprite2D = $MC/AnimatedSprite2D
+@onready var mc_woman_visual: AnimatedSprite2D = $MCWoman/AnimatedSprite2D
 @onready var camera: Camera2D = $Camera2D
 @onready var info: Label = $UI/Info
+@onready var hint: Label = $UI/Hint
+@onready var selection_panel: PanelContainer = $UI/CharacterSelect
 
+var active_player: CharacterBody2D
+var active_visual: AnimatedSprite2D
 
 func _ready() -> void:
-	camera.global_position = visual.global_position
+	mc.set_physics_process(false)
+	mc_woman.set_physics_process(false)
+	mc_collision.set_deferred("disabled", true)
+	mc_woman_collision.set_deferred("disabled", true)
+
+	$UI/CharacterSelect/VBoxContainer/MCButton.pressed.connect(_on_mc_selected)
+	$UI/CharacterSelect/VBoxContainer/MCWomanButton.pressed.connect(_on_mc_woman_selected)
+
+	hint.hide()
+	info.hide()
+	camera.global_position = (mc_visual.global_position + mc_woman_visual.global_position) * 0.5
+	camera.reset_smoothing()
+
+
+func _on_mc_selected() -> void:
+	_select_player(mc, mc_woman, mc_collision, mc_woman_collision, mc_visual)
+
+
+func _on_mc_woman_selected() -> void:
+	_select_player(mc_woman, mc, mc_woman_collision, mc_collision, mc_woman_visual)
+
+
+func _select_player(
+	selected: CharacterBody2D,
+	other: CharacterBody2D,
+	selected_collision: CollisionShape2D,
+	other_collision: CollisionShape2D,
+	selected_visual: AnimatedSprite2D
+) -> void:
+	active_player = selected
+	active_visual = selected_visual
+	selected.set_physics_process(true)
+	selected_collision.set_deferred("disabled", false)
+	other.set_physics_process(false)
+	other_collision.set_deferred("disabled", true)
+	other.hide()
+	selection_panel.hide()
+	hint.show()
+	info.show()
+	camera.global_position = active_visual.global_position
 	camera.reset_smoothing()
 
 
@@ -39,10 +86,12 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
 		get_tree().quit()
 
-	camera.global_position = visual.global_position
+	if active_player == null:
+		return
 
+	camera.global_position = active_visual.global_position
 	info.text = "Posisi MC: (%.0f, %.0f)\nKecepatan: %.0f px/detik" % [
-		mc.global_position.x,
-		mc.global_position.y,
-		mc.velocity.length(),
+		active_player.global_position.x,
+		active_player.global_position.y,
+		active_player.velocity.length(),
 	]

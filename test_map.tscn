@@ -1,0 +1,201 @@
+[gd_scene format=3 uid="uid://cmvuq77ythkvc"]
+
+[ext_resource type="Script" uid="uid://cvt7724q6p023" path="res://test_map.gd" id="1_test"]
+[ext_resource type="Texture2D" uid="uid://c6jdy4jgh7frm" path="res://asset/maps/Background homepage.png" id="2_map"]
+[ext_resource type="PackedScene" uid="uid://d30ebo7uakvax" path="res://character_body_2d.tscn" id="3_mc"]
+[ext_resource type="PackedScene" path="res://staff.tscn" id="4_staff"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(2048, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sides"]
+size = Vector2(32, 768)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
+size = Vector2(2048, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_locker"]
+size = Vector2(234, 145)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_board"]
+size = Vector2(260, 161.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_desk"]
+size = Vector2(330, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shelf"]
+size = Vector2(250, 170)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(120, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plant"]
+size = Vector2(55, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chair"]
+size = Vector2(56.5, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_planter"]
+size = Vector2(280, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_railing"]
+size = Vector2(2048, 55)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inner_left"]
+size = Vector2(95, 768)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inner_right"]
+size = Vector2(95, 768)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inner_top"]
+size = Vector2(2048, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inner_bottom"]
+size = Vector2(2048, 95)
+
+[node name="TestMap" type="Node2D" unique_id=366727648]
+script = ExtResource("1_test")
+
+[node name="Map" type="Sprite2D" parent="." unique_id=1042535655]
+position = Vector2(1024, 384)
+texture = ExtResource("2_map")
+
+[node name="MapBounds" type="StaticBody2D" parent="." unique_id=1110193576]
+collision_layer = 2
+
+[node name="Top" type="CollisionShape2D" parent="MapBounds" unique_id=1550349387]
+position = Vector2(1024, -16)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="Left" type="CollisionShape2D" parent="MapBounds" unique_id=450812734]
+position = Vector2(-16, 384)
+shape = SubResource("RectangleShape2D_sides")
+
+[node name="Right" type="CollisionShape2D" parent="MapBounds" unique_id=499115403]
+position = Vector2(2064, 384)
+shape = SubResource("RectangleShape2D_sides")
+
+[node name="Bottom" type="CollisionShape2D" parent="MapBounds" unique_id=2038275473]
+position = Vector2(1024, 784)
+shape = SubResource("RectangleShape2D_bottom")
+
+[node name="MapObjects" type="StaticBody2D" parent="." unique_id=541729043]
+collision_layer = 2
+
+[node name="Lockers" type="CollisionShape2D" parent="MapObjects" unique_id=741205102]
+position = Vector2(325, 183)
+shape = SubResource("RectangleShape2D_locker")
+
+[node name="NoticeBoard" type="CollisionShape2D" parent="MapObjects" unique_id=165992408]
+position = Vector2(600, 152)
+shape = SubResource("RectangleShape2D_board")
+
+[node name="ReceptionDesk" type="CollisionShape2D" parent="MapObjects" unique_id=100641532]
+position = Vector2(1028, 203)
+shape = SubResource("RectangleShape2D_desk")
+
+[node name="BookShelf" type="CollisionShape2D" parent="MapObjects" unique_id=319807664]
+position = Vector2(1465, 179)
+shape = SubResource("RectangleShape2D_shelf")
+
+[node name="Door" type="CollisionShape2D" parent="MapObjects" unique_id=212448219]
+position = Vector2(1755, 147)
+shape = SubResource("RectangleShape2D_door")
+
+[node name="TopRightPlant" type="CollisionShape2D" parent="MapObjects" unique_id=644705228]
+position = Vector2(1883, 220)
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="MiddleLeftPlant" type="CollisionShape2D" parent="MapObjects" unique_id=331915667]
+position = Vector2(760, 215)
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="MiddleRightPlant" type="CollisionShape2D" parent="MapObjects" unique_id=997302771]
+position = Vector2(1267, 210)
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="MiddleRightPlant2" type="CollisionShape2D" parent="MapObjects" unique_id=2007638958]
+position = Vector2(1627, 212)
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="LeftChair" type="CollisionShape2D" parent="MapObjects" unique_id=203814760]
+position = Vector2(147, 540)
+shape = SubResource("RectangleShape2D_chair")
+
+[node name="LeftChair2" type="CollisionShape2D" parent="MapObjects" unique_id=1241444663]
+position = Vector2(155, 185)
+shape = SubResource("RectangleShape2D_chair")
+
+[node name="RightChair" type="CollisionShape2D" parent="MapObjects" unique_id=754106934]
+position = Vector2(1901, 540)
+shape = SubResource("RectangleShape2D_chair")
+
+[node name="LeftPlant" type="CollisionShape2D" parent="MapObjects" unique_id=844319537]
+position = Vector2(192, 645)
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="RightPlant" type="CollisionShape2D" parent="MapObjects" unique_id=406178255]
+position = Vector2(1856, 645)
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="LeftPlanter" type="CollisionShape2D" parent="MapObjects" unique_id=632718104]
+position = Vector2(332, 645)
+shape = SubResource("RectangleShape2D_planter")
+
+[node name="RightPlanter" type="CollisionShape2D" parent="MapObjects" unique_id=882445617]
+position = Vector2(1716, 645)
+shape = SubResource("RectangleShape2D_planter")
+
+[node name="BottomRailing" type="CollisionShape2D" parent="MapObjects" unique_id=623990184]
+position = Vector2(1024, 702)
+shape = SubResource("RectangleShape2D_railing")
+
+[node name="InnerLeftWall" type="CollisionShape2D" parent="MapObjects" unique_id=200310041]
+position = Vector2(47, 384)
+shape = SubResource("RectangleShape2D_inner_left")
+
+[node name="InnerRightWall" type="CollisionShape2D" parent="MapObjects" unique_id=447520280]
+position = Vector2(2001, 384)
+shape = SubResource("RectangleShape2D_inner_right")
+
+[node name="InnerTopWall" type="CollisionShape2D" parent="MapObjects" unique_id=698018017]
+position = Vector2(1024, 47)
+shape = SubResource("RectangleShape2D_inner_top")
+
+[node name="InnerBottomWall" type="CollisionShape2D" parent="MapObjects" unique_id=721770992]
+position = Vector2(1024, 721)
+shape = SubResource("RectangleShape2D_inner_bottom")
+
+[node name="MC" parent="." unique_id=181698595 instance=ExtResource("3_mc")]
+position = Vector2(1013.00006, 397)
+
+[node name="Staff" parent="." unique_id=384812260 instance=ExtResource("4_staff")]
+position = Vector2(520, 450)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=258589725]
+zoom = Vector2(0.75, 0.75)
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2052177735]
+
+[node name="Hint" type="Label" parent="UI" unique_id=2114075943]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 760.0
+offset_bottom = 54.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Gerak: WASD / Panah   |   E: bicara   |   Esc: keluar"
+
+[node name="Info" type="Label" parent="UI" unique_id=1404562820]
+offset_left = 13.0
+offset_top = 44.0
+offset_right = 749.0
+offset_bottom = 114.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Posisi MC: (0, 0)
+Kecepatan: 0 px/detik"

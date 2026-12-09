@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="KATAVERSE"
-run/main_scene="res://test_movement.tscn"
+run/main_scene="res://test_map.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 

@@ -5,6 +5,8 @@ extends CharacterBody2D
 @export var speed: float = 320.0
 @export var acceleration: float = 2400.0
 @export var friction: float = 3200.0
+@export var use_map_bounds: bool = false
+@export var map_bounds: Rect2 = Rect2(0, 0, 2048, 768)
 
 const ANIM_FRONT: StringName = &"walk_front"
 const ANIM_BACK: StringName = &"walk_back"
@@ -24,6 +26,9 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 
 	move_and_slide()
+	if use_map_bounds:
+		global_position.x = clampf(global_position.x, map_bounds.position.x, map_bounds.end.x)
+		global_position.y = clampf(global_position.y, map_bounds.position.y, map_bounds.end.y)
 	_update_animation(input_vector)
 
 

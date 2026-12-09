@@ -15,11 +15,12 @@ animations = [{
 }]
 
 [node name="Staff" instance=ExtResource("1_npc")]
+scale = Vector2(0.65, 0.65)
 npc_name = "Staff"
 dialogue = "Halo! Ada yang bisa saya bantu?"
 tint = Color(1, 1, 1, 1)
 
 [node name="AnimatedSprite2D" parent="." index="0"]
-position = Vector2(8.5, -132)
-scale = Vector2(1.1308, 1.1308)
+position = Vector2(0, -65)
+scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_staff")

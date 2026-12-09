@@ -4,10 +4,25 @@
 [ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/back/walk_01.png" id="2_wb01"]
 [ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/back/walk_02.png" id="3_wb02"]
 [ext_resource type="Script" uid="uid://bcq23e8dqou5r" path="res://mc.gd" id="4_mc"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/front/walk_00.png" id="5_wf00"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/front/walk_00_flip.png" id="6_wf00_flip"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/front/walk_01.png" id="7_wf01"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/front/walk_01_flip.png" id="8_wf01_flip"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/front/walk_02.png" id="9_wf02"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/left/walk_00.png" id="10_wl00"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/left/walk_01.png" id="11_wl01"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/left/walk_02.png" id="12_wl02"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/left/walk_03.png" id="13_wl03"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/left/walk_04.png" id="14_wl04"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/right/walk_00.png" id="15_wr00"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/right/walk_01.png" id="16_wr01"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/right/walk_02.png" id="17_wr02"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/right/walk_03.png" id="18_wr03"]
+[ext_resource type="Texture2D" path="res://asset/animation/MC woman/walk/right/walk_04.png" id="19_wr04"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_woman"]
-radius = 86.0
-height = 296.0
+radius = 48.0
+height = 220.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_woman"]
 animations = [{
@@ -24,17 +39,80 @@ animations = [{
 "loop": 1,
 "name": &"walk_back",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_wf00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_wf00_flip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wf01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_wf01_flip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wf02")
+}],
+"loop": 1,
+"name": &"walk_front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_wl00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_wl01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_wl02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_wl03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_wl04")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_wr00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_wr01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_wr02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_wr03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_wr04")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
 }]
 
 [node name="MCWoman" type="CharacterBody2D" groups=["player"]]
+scale = Vector2(0.45, 0.45)
 motion_mode = 1
 collision_mask = 3
 script = ExtResource("4_mc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -65)
 shape = SubResource("CapsuleShape2D_woman")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -65)
 scale = Vector2(0.52, 0.49)
 sprite_frames = SubResource("SpriteFrames_woman")
-animation = &"walk_back"
+animation = &"walk_front"
