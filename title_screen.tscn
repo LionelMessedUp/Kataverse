@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://titlekataverse"]
+[gd_scene format=3 uid="uid://bnnbuqhpf7up5"]
 
 [ext_resource type="Script" path="res://title_screen.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://asset/title screen/Golden-Hour School Courtyard.png" id="2_background"]
