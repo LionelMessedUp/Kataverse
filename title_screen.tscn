@@ -1,0 +1,223 @@
+[gd_scene format=3 uid="uid://titlekataverse"]
+
+[ext_resource type="Script" path="res://title_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://asset/title screen/Golden-Hour School Courtyard.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://asset/title screen/Font Judul KATAVERSE.png" id="3_logo"]
+[ext_resource type="Texture2D" path="res://asset/title screen/button play, menu, exit.png" id="4_buttons"]
+[ext_resource type="Texture2D" path="res://asset/title screen/panel pertanyaan kalo mau keluar.png" id="5_exit_panel"]
+[ext_resource type="Texture2D" path="res://asset/title screen/Pixel Art Settings and Sound Icons.png" id="6_icons"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_play"]
+atlas = ExtResource("4_buttons")
+region = Rect2(0, 0, 1536, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_menu"]
+atlas = ExtResource("4_buttons")
+region = Rect2(0, 341, 1536, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exit"]
+atlas = ExtResource("4_buttons")
+region = Rect2(0, 682, 1536, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_settings"]
+atlas = ExtResource("6_icons")
+region = Rect2(0, 0, 887, 887)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sound"]
+atlas = ExtResource("6_icons")
+region = Rect2(887, 0, 887, 887)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu"]
+bg_color = Color(0.12, 0.12, 0.18, 0.94)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.95, 0.68, 0.31, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="BackgroundTexture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DimOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.08, 0.16, 0.12)
+
+[node name="TopRow" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 180.0
+grow_horizontal = 2
+
+[node name="LogoTexture" type="TextureRect" parent="TopRow"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 45.0
+offset_right = 280.0
+offset_bottom = 185.0
+grow_horizontal = 2
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuColumn" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -65.0
+offset_right = 225.0
+offset_bottom = 355.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -18
+
+[node name="PlayButton" type="TextureButton" parent="MenuColumn"]
+custom_minimum_size = Vector2(450, 145)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MenuButton" type="TextureButton" parent="MenuColumn"]
+custom_minimum_size = Vector2(450, 145)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_menu")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ExitButton" type="TextureButton" parent="MenuColumn"]
+custom_minimum_size = Vector2(450, 145)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_exit")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MenuPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -185.0
+offset_right = 240.0
+offset_bottom = 185.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu")
+
+[node name="Center" type="CenterContainer" parent="MenuPanel"]
+layout_mode = 2
+
+[node name="PanelVBox" type="VBoxContainer" parent="MenuPanel/Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="MenuPanel/Center/PanelVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "PENGATURAN"
+horizontal_alignment = 1
+
+[node name="SettingsRow" type="HBoxContainer" parent="MenuPanel/Center/PanelVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="SettingsButton" type="TextureButton" parent="MenuPanel/Center/PanelVBox/SettingsRow"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_settings")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SoundButton" type="TextureButton" parent="MenuPanel/Center/PanelVBox/SettingsRow"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_sound")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="CloseButton" type="Button" parent="MenuPanel/Center/PanelVBox"]
+custom_minimum_size = Vector2(180, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Tutup"
+
+[node name="ExitPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -188.0
+offset_top = -111.0
+offset_right = 188.0
+offset_bottom = 111.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelTexture" type="TextureRect" parent="ExitPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_exit_panel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="YesButton" type="Button" parent="ExitPanel"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 125.0
+offset_right = 185.0
+offset_bottom = 195.0
+flat = true
+
+[node name="CancelButton" type="Button" parent="ExitPanel"]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 125.0
+offset_right = 320.0
+offset_bottom = 195.0
+flat = true
