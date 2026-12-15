@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wfg4w1w76h6m"
-path="res://.godot/imported/idle_front_05.png-962852dc409b9f00227b003bff9457ff.ctex"
+uid="uid://b5p6d6cgod8ii"
+path="res://.godot/imported/idle_girl_front_03.png-1ac7ee906cd0737b0cae1ac6eb87c298.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/animation/MC man/idle/idle_front_05.png"
-dest_files=["res://.godot/imported/idle_front_05.png-962852dc409b9f00227b003bff9457ff.ctex"]
+source_file="res://asset/animation/MC woman/idle/idle_girl_front_03.png"
+dest_files=["res://.godot/imported/idle_girl_front_03.png-1ac7ee906cd0737b0cae1ac6eb87c298.ctex"]
 
 [params]
 
