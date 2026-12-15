@@ -15,14 +15,11 @@ const ANIM_LEFT: StringName = &"walk_left"
 const ANIM_RIGHT: StringName = &"walk_right"
 
 const ANIM_IDLE_FRONT: StringName = &"idle_front"
-const ANIM_IDLE_BACK: StringName = &"idle_back"
-const ANIM_IDLE_LEFT: StringName = &"idle_left"
-const ANIM_IDLE_RIGHT: StringName = &"idle_right"
+const IDLE_FRONT_DELAY := 3.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-var _last_walk_anim: StringName = ANIM_FRONT
-var _last_flip_h := false
+var _idle_time := IDLE_FRONT_DELAY
 
 
 func _ready() -> void:
@@ -31,6 +28,11 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var input_vector := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if input_vector == Vector2.ZERO:
+		_idle_time += delta
+	else:
+		_idle_time = 0.0
+
 	var target_velocity := input_vector * speed
 
 	if input_vector != Vector2.ZERO:
@@ -67,8 +69,6 @@ func _update_animation(input_vector: Vector2) -> void:
 	if not animated_sprite.sprite_frames.has_animation(animation):
 		return
 
-	_last_walk_anim = animation
-	_last_flip_h = should_flip_h
 	animated_sprite.flip_h = should_flip_h
 
 	if animated_sprite.animation != animation:
@@ -81,30 +81,20 @@ func _update_animation(input_vector: Vector2) -> void:
 
 
 func _update_idle_animation() -> void:
-	# Pindah ke animasi idle sesuai arah terakhir; kalau arah itu belum punya
-	# animasi idle, beku di frame pertama animasi jalan (perilaku lama).
-	var idle_anim: StringName
-	match _last_walk_anim:
-		ANIM_FRONT:
-			idle_anim = ANIM_IDLE_FRONT
-		ANIM_BACK:
-			idle_anim = ANIM_IDLE_BACK
-		ANIM_RIGHT:
-			idle_anim = ANIM_IDLE_RIGHT
-		_:
-			idle_anim = ANIM_IDLE_LEFT
+	if _idle_time < IDLE_FRONT_DELAY:
+		if animated_sprite.is_playing():
+			animated_sprite.pause()
+			animated_sprite.frame = 0
+			_sync_contrast_shader()
+		return
 
-	if animated_sprite.sprite_frames.has_animation(idle_anim):
-		animated_sprite.flip_h = _last_flip_h
-		if animated_sprite.animation != idle_anim:
-			animated_sprite.animation = idle_anim
+	if animated_sprite.sprite_frames.has_animation(ANIM_IDLE_FRONT):
+		animated_sprite.flip_h = false
+		if animated_sprite.animation != ANIM_IDLE_FRONT:
+			animated_sprite.animation = ANIM_IDLE_FRONT
 		_sync_contrast_shader()
 		if not animated_sprite.is_playing():
 			animated_sprite.play()
-	elif animated_sprite.is_playing():
-		animated_sprite.pause()
-		animated_sprite.frame = 0
-		_sync_contrast_shader()
 
 
 func _sync_contrast_shader() -> void:
