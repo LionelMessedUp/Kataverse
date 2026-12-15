@@ -58,3 +58,29 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
 text = "Posisi MC: (0, 0)
 Kecepatan: 0 px/detik"
+
+[node name="CharacterSelect" type="PanelContainer" parent="UI" unique_id=1226621057]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -72.0
+offset_right = 120.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/CharacterSelect" unique_id=2050550737]
+layout_mode = 2
+
+[node name="MCButton" type="Button" parent="UI/CharacterSelect/VBoxContainer" unique_id=1103666834]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Pilih MC"
+
+[node name="MCWomanButton" type="Button" parent="UI/CharacterSelect/VBoxContainer" unique_id=344522480]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Pilih MC Woman"
