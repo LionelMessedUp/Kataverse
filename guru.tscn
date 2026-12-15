@@ -29,6 +29,11 @@ animations = [{
 [node name="Guru" instance=ExtResource("1_npc")]
 npc_name = "Guru"
 dialogue = "Selamat pagi, murid! Jangan lupa belajar ya."
+dialogue_duration = 5.0
+question = "Mila punya 12 apel. Ia mendapat 8 apel lagi. Berapa jumlah apel Mila?"
+question_intro = "Pilih jawaban yang paling tepat untuk\npertanyaan di bawah ini!"
+answer_options = PackedStringArray("20", "18", "19", "21")
+correct_answer_index = 0
 tint = Color(1, 1, 1, 1)
 
 [node name="AnimatedSprite2D" parent="." index="0"]
