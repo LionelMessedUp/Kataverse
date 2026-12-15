@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__godot__script_check"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

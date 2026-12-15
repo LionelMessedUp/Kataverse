@@ -109,7 +109,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="agus" type="CharacterBody2D" unique_id=888408299]
+[node name="agus" type="CharacterBody2D" unique_id=888408299 groups=["player"]]
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("6_mc")

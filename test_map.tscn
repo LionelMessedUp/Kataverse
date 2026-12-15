@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://drg6wexswe37b"]
 
 [ext_resource type="Script" uid="uid://cvt7724q6p023" path="res://test_map.gd" id="1_test"]
+[ext_resource type="Script" path="res://map_connector.gd" id="10_connector"]
 [ext_resource type="Texture2D" uid="uid://c6jdy4jgh7frm" path="res://asset/maps/Background homepage.png" id="2_map"]
 [ext_resource type="PackedScene" uid="uid://d30ebo7uakvax" path="res://character_body_2d.tscn" id="3_mc"]
-[ext_resource type="PackedScene" path="res://staff.tscn" id="4_staff"]
 [ext_resource type="Texture2D" path="res://asset/UI/talk/Panel NPC.png" id="5_npc_panel"]
 [ext_resource type="Texture2D" path="res://asset/UI/talk/Panel Perintah.png" id="6_command_panel"]
 [ext_resource type="PackedScene" path="res://guru.tscn" id="7_guru"]
@@ -36,6 +36,9 @@ size = Vector2(120, 150)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_plant"]
 size = Vector2(55, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stairs"]
+size = Vector2(380, 90)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chair"]
 size = Vector2(56.5, 95)
@@ -176,12 +179,19 @@ position = Vector2(1013.00006, 397)
 scale = Vector2(0.39, 0.39)
 speed = 200.0
 
-[node name="Staff" parent="." unique_id=384812260 instance=ExtResource("4_staff")]
-position = Vector2(520, 450)
-scale = Vector2(0.45, 0.45)
-
 [node name="Guru" parent="." instance=ExtResource("7_guru")]
 position = Vector2(760, 450)
+
+[node name="StairsConnector" type="Area2D" parent="."]
+position = Vector2(985, 700)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("10_connector")
+target_scene = "res://lapangan.tscn"
+spawn_position = Vector2(960, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StairsConnector"]
+shape = SubResource("RectangleShape2D_stairs")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=258589725]
 zoom = Vector2(0.75, 0.75)

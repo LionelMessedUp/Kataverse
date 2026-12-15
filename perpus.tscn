@@ -1,0 +1,492 @@
+[gd_scene format=3 uid="uid://bperpus1katv"]
+
+[ext_resource type="Script" uid="uid://d3i6yhjjf1uur" path="res://perpus.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bagp07eldw7ij" path="res://asset/maps/Maps_Perpus.png" id="2_map"]
+[ext_resource type="PackedScene" uid="uid://d30ebo7uakvax" path="res://character_body_2d.tscn" id="3_mc"]
+[ext_resource type="PackedScene" path="res://guru.tscn" id="4_guru"]
+[ext_resource type="Texture2D" uid="uid://w644vfokypsn" path="res://asset/UI/talk/Panel NPC.png" id="5_npc_panel"]
+[ext_resource type="Texture2D" uid="uid://wsum5o32cctn" path="res://asset/UI/talk/Panel Perintah.png" id="6_command_panel"]
+[ext_resource type="Texture2D" uid="uid://cjmqgjlqu23bg" path="res://asset/UI/soal/Panel Pertanyaan.png" id="7_question_panel"]
+[ext_resource type="Texture2D" uid="uid://bckl8c5wc16l0" path="res://asset/UI/soal/panel skor.png" id="8_score_panel"]
+[ext_resource type="Texture2D" uid="uid://cwre8k6joux5h" path="res://asset/UI/soal/panel pertanyaan susun kata.png" id="9_susun_panel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
+size = Vector2(2048, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_bottom"]
+size = Vector2(2048, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_left"]
+size = Vector2(75, 768)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_right"]
+size = Vector2(60, 768)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(100, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plant"]
+size = Vector2(80, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pillar"]
+size = Vector2(65, 374.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shelf_big"]
+size = Vector2(260, 215)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shelf_short"]
+size = Vector2(160, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_seat"]
+size = Vector2(120, 130)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cabinet"]
+size = Vector2(70, 290)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shelf_low"]
+size = Vector2(202, 153.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table_right"]
+size = Vector2(245, 170)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table_left"]
+size = Vector2(235, 102.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table_center"]
+size = Vector2(415, 85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shelf_bottom"]
+size = Vector2(175, 85)
+
+[node name="Perpus" type="Node2D" unique_id=1514794920]
+script = ExtResource("1_script")
+mc_map_bounds = Rect2(90, 310, 1890, 360)
+
+[node name="Map" type="Sprite2D" parent="." unique_id=1719982445]
+position = Vector2(1024, 384)
+texture = ExtResource("2_map")
+
+[node name="MapBounds" type="StaticBody2D" parent="." unique_id=1476473170]
+collision_layer = 2
+
+[node name="Top" type="CollisionShape2D" parent="MapBounds" unique_id=208347602]
+position = Vector2(1024, 150)
+shape = SubResource("RectangleShape2D_wall_top")
+
+[node name="Bottom" type="CollisionShape2D" parent="MapBounds" unique_id=1681043445]
+position = Vector2(1024, 723)
+shape = SubResource("RectangleShape2D_wall_bottom")
+
+[node name="Left" type="CollisionShape2D" parent="MapBounds" unique_id=2017464545]
+position = Vector2(37, 384)
+shape = SubResource("RectangleShape2D_wall_left")
+
+[node name="Right" type="CollisionShape2D" parent="MapBounds" unique_id=1922554210]
+position = Vector2(2018, 384)
+shape = SubResource("RectangleShape2D_wall_right")
+
+[node name="MapObjects" type="StaticBody2D" parent="." unique_id=1233610224]
+collision_layer = 2
+
+[node name="Door" type="CollisionShape2D" parent="MapObjects" unique_id=200562404]
+position = Vector2(135, 300)
+shape = SubResource("RectangleShape2D_door")
+
+[node name="PlantTopLeft" type="CollisionShape2D" parent="MapObjects" unique_id=955285151]
+position = Vector2(225, 328)
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="PlantBottomLeft" type="CollisionShape2D" parent="MapObjects" unique_id=1764265021]
+position = Vector2(65, 612)
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Pillar1" type="CollisionShape2D" parent="MapObjects" unique_id=220412510]
+position = Vector2(412, 291.75)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Pillar2" type="CollisionShape2D" parent="MapObjects" unique_id=500871330]
+position = Vector2(747, 320)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Pillar4" type="CollisionShape2D" parent="MapObjects" unique_id=245929514]
+position = Vector2(1332, 320)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="ShelfTop1" type="CollisionShape2D" parent="MapObjects" unique_id=718503659]
+position = Vector2(577, 247)
+shape = SubResource("RectangleShape2D_shelf_big")
+
+[node name="ShelfTop2" type="CollisionShape2D" parent="MapObjects" unique_id=1055950954]
+position = Vector2(910, 247)
+shape = SubResource("RectangleShape2D_shelf_big")
+
+[node name="ShelfGlobe" type="CollisionShape2D" parent="MapObjects" unique_id=1617806615]
+position = Vector2(1190, 305)
+shape = SubResource("RectangleShape2D_shelf_short")
+
+[node name="ShelfTop3" type="CollisionShape2D" parent="MapObjects" unique_id=253069670]
+position = Vector2(1500, 247)
+shape = SubResource("RectangleShape2D_shelf_big")
+
+[node name="ArmchairTopRight" type="CollisionShape2D" parent="MapObjects" unique_id=1599514594]
+position = Vector2(1815, 290)
+shape = SubResource("RectangleShape2D_seat")
+
+[node name="CabinetRight" type="CollisionShape2D" parent="MapObjects" unique_id=137166153]
+position = Vector2(1950, 355)
+shape = SubResource("RectangleShape2D_cabinet")
+
+[node name="ShelfMiddleLeft" type="CollisionShape2D" parent="MapObjects" unique_id=1869084531]
+position = Vector2(610, 436.25)
+shape = SubResource("RectangleShape2D_shelf_low")
+
+[node name="ShelfMiddleRight" type="CollisionShape2D" parent="MapObjects" unique_id=478720227]
+position = Vector2(912, 447)
+shape = SubResource("RectangleShape2D_shelf_low")
+
+[node name="TableRight" type="CollisionShape2D" parent="MapObjects" unique_id=719060778]
+position = Vector2(1537, 475)
+shape = SubResource("RectangleShape2D_table_right")
+
+[node name="TableBottomLeft" type="CollisionShape2D" parent="MapObjects" unique_id=1278723694]
+position = Vector2(372, 628.25)
+shape = SubResource("RectangleShape2D_table_left")
+
+[node name="TableBottomCenter" type="CollisionShape2D" parent="MapObjects" unique_id=1016276857]
+position = Vector2(1020, 632)
+shape = SubResource("RectangleShape2D_table_center")
+
+[node name="ShelfBottomRight" type="CollisionShape2D" parent="MapObjects" unique_id=1103824151]
+position = Vector2(1612, 632)
+shape = SubResource("RectangleShape2D_shelf_bottom")
+
+[node name="SofaBottomRight" type="CollisionShape2D" parent="MapObjects" unique_id=605852745]
+position = Vector2(1932, 617)
+shape = SubResource("RectangleShape2D_seat")
+
+[node name="MC" parent="." unique_id=1051249892 instance=ExtResource("3_mc")]
+position = Vector2(200, 450)
+scale = Vector2(0.39, 0.39)
+speed = 200.0
+
+[node name="Guru" parent="." unique_id=1127085008 instance=ExtResource("4_guru")]
+position = Vector2(1180, 450)
+answer_options = []
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=702479645]
+zoom = Vector2(0.75, 0.75)
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=374295868]
+
+[node name="Hint" type="Label" parent="UI" unique_id=1529674328]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 760.0
+offset_bottom = 54.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Gerak: WASD / Panah   |   E: bicara   |   1-4: jawab   |   Esc: keluar"
+
+[node name="Info" type="Label" parent="UI" unique_id=1513127869]
+offset_left = 13.0
+offset_top = 230.0
+offset_right = 749.0
+offset_bottom = 300.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Posisi MC: (0, 0)
+Kecepatan: 0 px/detik"
+
+[node name="ScorePanel" type="TextureRect" parent="UI" unique_id=651954944]
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 500.0
+offset_bottom = 220.0
+texture = ExtResource("8_score_panel")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ScorePoints" type="Label" parent="UI/ScorePanel" unique_id=274868303]
+layout_mode = 0
+anchor_left = 0.18
+anchor_top = 0.5
+anchor_right = 0.35
+anchor_bottom = 0.7
+theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreCoins" type="Label" parent="UI/ScorePanel" unique_id=1582246196]
+layout_mode = 0
+anchor_left = 0.51
+anchor_top = 0.5
+anchor_right = 0.68
+anchor_bottom = 0.7
+theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreEnergy" type="Label" parent="UI/ScorePanel" unique_id=1216572673]
+layout_mode = 0
+anchor_left = 0.82
+anchor_top = 0.5
+anchor_right = 0.97
+anchor_bottom = 0.7
+theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CommandPanel" type="TextureRect" parent="UI" unique_id=1652393062]
+visible = false
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 1.0
+anchor_right = 0.59
+anchor_bottom = 1.0
+offset_top = -138.0
+offset_bottom = -5.0
+texture = ExtResource("6_command_panel")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SpeakerName" type="Label" parent="UI/CommandPanel" unique_id=763642862]
+layout_mode = 0
+anchor_left = 0.01
+anchor_top = 1.0
+anchor_right = 0.33
+anchor_bottom = 1.0
+offset_top = -122.0
+offset_bottom = -86.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogueText" type="Label" parent="UI/CommandPanel" unique_id=1340198000]
+layout_mode = 0
+anchor_left = 0.04
+anchor_top = 1.0
+anchor_right = 0.97
+anchor_bottom = 1.0
+offset_top = -80.0
+offset_bottom = -7.0
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="QuestionPanel" type="TextureRect" parent="UI" unique_id=524819774]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -635.0
+offset_top = 20.0
+offset_right = -65.0
+offset_bottom = 300.0
+texture = ExtResource("7_question_panel")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="QuestionTitle" type="Label" parent="UI/QuestionPanel" unique_id=1317630903]
+layout_mode = 0
+anchor_left = 0.22
+anchor_top = 0.02
+anchor_right = 0.78
+anchor_bottom = 0.2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuestionPrompt" type="Label" parent="UI/QuestionPanel" unique_id=1107792129]
+layout_mode = 0
+anchor_left = 0.08
+anchor_top = 0.24
+anchor_right = 0.55
+anchor_bottom = 0.76
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="QuestionFeedback" type="Label" parent="UI/QuestionPanel" unique_id=1610908866]
+layout_mode = 0
+anchor_left = 0.08
+anchor_top = 0.77
+anchor_right = 0.55
+anchor_bottom = 0.92
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnswerOption1" type="Button" parent="UI/QuestionPanel" unique_id=1925756152]
+layout_mode = 0
+anchor_left = 0.59
+anchor_top = 0.27
+anchor_right = 0.92
+anchor_bottom = 0.41
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+flat = true
+
+[node name="AnswerOption2" type="Button" parent="UI/QuestionPanel" unique_id=1994323224]
+layout_mode = 0
+anchor_left = 0.59
+anchor_top = 0.43
+anchor_right = 0.92
+anchor_bottom = 0.57
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+flat = true
+
+[node name="AnswerOption3" type="Button" parent="UI/QuestionPanel" unique_id=590387345]
+layout_mode = 0
+anchor_left = 0.59
+anchor_top = 0.59
+anchor_right = 0.92
+anchor_bottom = 0.73
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+flat = true
+
+[node name="AnswerOption4" type="Button" parent="UI/QuestionPanel" unique_id=1212580932]
+layout_mode = 0
+anchor_left = 0.59
+anchor_top = 0.75
+anchor_right = 0.92
+anchor_bottom = 0.89
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+flat = true
+
+[node name="SusunPanel" type="TextureRect" parent="UI" unique_id=1091884194]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -635.0
+offset_top = 20.0
+offset_right = -65.0
+offset_bottom = 350.0
+texture = ExtResource("9_susun_panel")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BannerLabel" type="Label" parent="UI/SusunPanel" unique_id=1789732908]
+layout_mode = 0
+anchor_left = 0.24
+anchor_top = 0.02
+anchor_right = 0.76
+anchor_bottom = 0.12
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "PERTANYAAN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InstructionLabel" type="Label" parent="UI/SusunPanel" unique_id=90395380]
+layout_mode = 0
+anchor_left = 0.06
+anchor_top = 0.13
+anchor_right = 0.94
+anchor_bottom = 0.23
+theme_override_colors/font_color = Color(0.45, 0.2, 0.08, 1)
+theme_override_font_sizes/font_size = 16
+text = "Susun kata di bawah menjadi kalimat yang berhubungan dengan perpustakaan!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="WordsRow" type="HBoxContainer" parent="UI/SusunPanel" unique_id=1215497133]
+layout_mode = 0
+anchor_left = 0.04
+anchor_top = 0.24
+anchor_right = 0.96
+anchor_bottom = 0.46
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="AnswerLabel" type="Label" parent="UI/SusunPanel" unique_id=1448529333]
+layout_mode = 0
+anchor_left = 0.095
+anchor_top = 0.48
+anchor_right = 0.91
+anchor_bottom = 0.66
+theme_override_colors/font_color = Color(0.85, 0.45, 0.2, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FeedbackLabel" type="Label" parent="UI/SusunPanel" unique_id=624980582]
+layout_mode = 0
+anchor_left = 0.08
+anchor_top = 0.66
+anchor_right = 0.92
+anchor_bottom = 0.77
+theme_override_colors/font_color = Color(0.75, 0.2, 0.1, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClearButton" type="Button" parent="UI/SusunPanel" unique_id=1732952251]
+layout_mode = 0
+anchor_left = 0.06
+anchor_top = 0.79
+anchor_right = 0.24
+anchor_bottom = 0.93
+theme_override_colors/font_color = Color(0.45, 0.2, 0.08, 1)
+theme_override_font_sizes/font_size = 20
+text = "Hapus"
+flat = true
+
+[node name="SubmitButton" type="Button" parent="UI/SusunPanel" unique_id=1506623989]
+layout_mode = 0
+anchor_left = 0.3
+anchor_top = 0.78
+anchor_right = 0.7
+anchor_bottom = 0.94
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.85, 1)
+theme_override_font_sizes/font_size = 22
+text = "START"
+flat = true
+
+[node name="NPCPanel" type="TextureRect" parent="UI" unique_id=1899646612]
+visible = false
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 0.1
+anchor_bottom = 1.0
+offset_top = -132.0
+offset_bottom = -5.0
+texture = ExtResource("5_npc_panel")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Portrait" type="TextureRect" parent="UI/NPCPanel" unique_id=8180433]
+texture_filter = 1
+layout_mode = 0
+anchor_left = 0.14
+anchor_top = 0.2
+anchor_right = 0.86
+anchor_bottom = 0.86
+expand_mode = 1
+stretch_mode = 6

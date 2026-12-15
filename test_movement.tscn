@@ -46,7 +46,7 @@ offset_bottom = 54.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 24
-text = "Gerak: WASD / Panah   |   E: bicara   |   Esc: keluar"
+text = "Gerak: WASD / Panah   |   V: NPC   |   Z/C: anim NPC   |   E: bicara   |   Esc: keluar"
 
 [node name="Info" type="Label" parent="UI" unique_id=1900889685]
 offset_left = 24.0
@@ -84,3 +84,52 @@ text = "Pilih MC"
 layout_mode = 2
 size_flags_vertical = 3
 text = "Pilih MC Woman"
+
+[node name="NPCPanel" type="PanelContainer" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 330.0
+grow_horizontal = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/NPCPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/NPCPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "NPC Viewer"
+horizontal_alignment = 1
+
+[node name="NPCList" type="ItemList" parent="UI/NPCPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="AnimButtons" type="HBoxContainer" parent="UI/NPCPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="AnimPrevButton" type="Button" parent="UI/NPCPanel/VBoxContainer/AnimButtons"]
+layout_mode = 2
+text = "<"
+
+[node name="AnimLabel" type="Label" parent="UI/NPCPanel/VBoxContainer/AnimButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "-"
+horizontal_alignment = 1
+
+[node name="AnimNextButton" type="Button" parent="UI/NPCPanel/VBoxContainer/AnimButtons"]
+layout_mode = 2
+text = ">"
+
+[node name="BackButton" type="Button" parent="UI/NPCPanel/VBoxContainer"]
+layout_mode = 2
+text = "Kembali ke MC"

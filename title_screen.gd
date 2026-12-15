@@ -2,6 +2,7 @@ extends Control
 
 @onready var menu_panel: PanelContainer = $MenuPanel
 @onready var exit_panel: Control = $ExitPanel
+@onready var character_select_panel: PanelContainer = $CharacterSelectPanel
 @onready var settings_button: TextureButton = $MenuPanel/Center/PanelVBox/SettingsRow/SettingsButton
 @onready var sound_button: TextureButton = $MenuPanel/Center/PanelVBox/SettingsRow/SoundButton
 
@@ -25,8 +26,22 @@ func _ready() -> void:
 	$ExitPanel/YesButton.pressed.connect(_on_exit_confirmed)
 	$ExitPanel/CancelButton.pressed.connect(_on_exit_cancelled)
 
+	character_select_panel.hide()
+	$CharacterSelectPanel/VBoxContainer/Buttons/MaleButton.pressed.connect(_on_male_pressed)
+	$CharacterSelectPanel/VBoxContainer/Buttons/FemaleButton.pressed.connect(_on_female_pressed)
+
 
 func _on_play_pressed() -> void:
+	character_select_panel.show()
+
+
+func _on_male_pressed() -> void:
+	Game.selected_mc = Game.McGender.MALE
+	get_tree().change_scene_to_file("res://test_map.tscn")
+
+
+func _on_female_pressed() -> void:
+	Game.selected_mc = Game.McGender.FEMALE
 	get_tree().change_scene_to_file("res://test_map.tscn")
 
 

@@ -15,19 +15,39 @@
 [ext_resource type="Texture2D" uid="uid://o7255kc5ndqb" path="res://asset/animation/MC man/walk_normalized/left/walk_left_03.png" id="13_wl03"]
 [ext_resource type="Texture2D" uid="uid://d0q221h143388" path="res://asset/animation/MC man/walk_normalized/left/walk_left_04.png" id="14_wl04"]
 [ext_resource type="Texture2D" uid="uid://cd8md8sbj8oh1" path="res://asset/animation/MC man/walk_normalized/left/walk_left_05.png" id="15_wl05"]
-[ext_resource type="Texture2D" path="res://asset/animation/MC man/idle_normalized/idle_front_01.png" id="16_if01"]
-[ext_resource type="Texture2D" path="res://asset/animation/MC man/idle_normalized/idle_front_02.png" id="17_if02"]
-[ext_resource type="Texture2D" path="res://asset/animation/MC man/idle_normalized/idle_front_03.png" id="18_if03"]
-[ext_resource type="Texture2D" path="res://asset/animation/MC man/idle_normalized/idle_front_04.png" id="19_if04"]
-[ext_resource type="Texture2D" path="res://asset/animation/MC man/idle_normalized/idle_front_05.png" id="20_if05"]
+[ext_resource type="Texture2D" uid="uid://e7h5bmb836xx" path="res://asset/animation/MC man/idle_normalized/idle_front_01.png" id="16_if01"]
+[ext_resource type="Texture2D" uid="uid://c7tk5kyob0wd4" path="res://asset/animation/MC man/idle_normalized/idle_front_02.png" id="17_if02"]
+[ext_resource type="Texture2D" uid="uid://b4twh13ui3tcu" path="res://asset/animation/MC man/idle_normalized/idle_front_03.png" id="18_if03"]
+[ext_resource type="Texture2D" uid="uid://c56mg5nptyjrf" path="res://asset/animation/MC man/idle_normalized/idle_front_04.png" id="19_if04"]
+[ext_resource type="Texture2D" uid="uid://bx2xyx6xyv8dl" path="res://asset/animation/MC man/idle_normalized/idle_front_05.png" id="20_if05"]
 [ext_resource type="Script" uid="uid://bcq23e8dqou5r" path="res://mc.gd" id="23_mc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_73nau"]
-radius = 44.444447
-height = 116.666664
+radius = 18.86436
+height = 52.90333
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_e1n45"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_if01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_if02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_if03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_if04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_if05")
+}],
+"loop": 1,
+"name": &"idle_front",
+"speed": 2.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_73nau")
@@ -87,26 +107,6 @@ animations = [{
 "loop": 1,
 "name": &"walk_left",
 "speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("16_if01")
-}, {
-"duration": 1.0,
-"texture": ExtResource("17_if02")
-}, {
-"duration": 1.0,
-"texture": ExtResource("18_if03")
-}, {
-"duration": 1.0,
-"texture": ExtResource("19_if04")
-}, {
-"duration": 1.0,
-"texture": ExtResource("20_if05")
-}],
-"loop": 1,
-"name": &"idle_front",
-"speed": 2.0
 }]
 
 [node name="MC" type="CharacterBody2D" unique_id=966975 groups=["player"]]
@@ -125,4 +125,4 @@ position = Vector2(6.6666565, -48.888893)
 scale = Vector2(0.51944447, 0.49)
 sprite_frames = SubResource("SpriteFrames_e1n45")
 animation = &"idle_front"
-autoplay = &"idle_front"
+autoplay = "idle_front"

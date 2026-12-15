@@ -21,15 +21,46 @@
 [ext_resource type="Texture2D" uid="uid://i6jrag04f38p" path="res://asset/animation/MC woman/walk/right/walk_02.png" id="19_r02"]
 [ext_resource type="Texture2D" uid="uid://cst7ybu33uha4" path="res://asset/animation/MC woman/walk/right/walk_03.png" id="20_r03"]
 [ext_resource type="Texture2D" uid="uid://b3hw6ggyoe5ph" path="res://asset/animation/MC woman/walk/right/walk_04.png" id="21_r04"]
-[ext_resource type="Texture2D" path="res://asset/animation/MC woman/idle_normalized/idle_girl_front_01.png" id="22_if01"]
-[ext_resource type="Texture2D" path="res://asset/animation/MC woman/idle_normalized/idle_girl_front_02.png" id="23_if02"]
-[ext_resource type="Texture2D" path="res://asset/animation/MC woman/idle_normalized/idle_girl_front_03.png" id="24_if03"]
-[ext_resource type="Texture2D" path="res://asset/animation/MC woman/idle_normalized/idle_girl_front_04.png" id="25_if04"]
-[ext_resource type="Texture2D" path="res://asset/animation/MC woman/idle_normalized/idle_girl_front_05.png" id="26_if05"]
-[ext_resource type="Shader" path="res://sprite_contrast.gdshader" id="27_shader"]
+[ext_resource type="Texture2D" uid="uid://uw7cyd88i2m8" path="res://asset/animation/MC woman/idle_normalized/idle_girl_front_01.png" id="22_if01"]
+[ext_resource type="Texture2D" uid="uid://b1urpn4n57pwc" path="res://asset/animation/MC woman/idle_normalized/idle_girl_front_02.png" id="23_if02"]
+[ext_resource type="Texture2D" uid="uid://bp8jrwsh70dji" path="res://asset/animation/MC woman/idle_normalized/idle_girl_front_03.png" id="24_if03"]
+[ext_resource type="Texture2D" uid="uid://dr1akwvj0fkcy" path="res://asset/animation/MC woman/idle_normalized/idle_girl_front_04.png" id="25_if04"]
+[ext_resource type="Texture2D" uid="uid://c076fmy35ap7p" path="res://asset/animation/MC woman/idle_normalized/idle_girl_front_05.png" id="26_if05"]
+[ext_resource type="Shader" uid="uid://bcfpgypp8jfwr" path="res://sprite_contrast.gdshader" id="27_shader"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agus"]
+radius = 86.0
+height = 296.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_contrast"]
+shader = ExtResource("27_shader")
+shader_parameter/enabled = true
+shader_parameter/contrast = 1.32
+shader_parameter/brightness = 0.02
+shader_parameter/saturation = 1.05
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4qnc4"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_if01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_if02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_if03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_if04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_if05")
+}],
+"loop": 1,
+"name": &"idle_front",
+"speed": 2.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_7b3r4")
@@ -109,42 +140,11 @@ animations = [{
 "loop": 1,
 "name": &"walk_right",
 "speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("22_if01")
-}, {
-"duration": 1.0,
-"texture": ExtResource("23_if02")
-}, {
-"duration": 1.0,
-"texture": ExtResource("24_if03")
-}, {
-"duration": 1.0,
-"texture": ExtResource("25_if04")
-}, {
-"duration": 1.0,
-"texture": ExtResource("26_if05")
-}],
-"loop": 1,
-"name": &"idle_front",
-"speed": 2.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agus"]
-radius = 86.0
-height = 296.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_contrast"]
-shader = ExtResource("27_shader")
-shader_parameter/enabled = true
-shader_parameter/contrast = 1.32
-shader_parameter/brightness = 0.02
-shader_parameter/saturation = 1.05
-
-[node name="agus" type="CharacterBody2D" unique_id=888408299]
-motion_mode = 1
+[node name="agus" type="CharacterBody2D" unique_id=888408299 groups=["player"]]
 collision_mask = 3
+motion_mode = 1
 script = ExtResource("6_mc")
 contrast_animations = Array[StringName]([&"walk_back"])
 
@@ -154,7 +154,7 @@ shape = SubResource("CapsuleShape2D_agus")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1280977593]
 material = SubResource("ShaderMaterial_contrast")
-position = Vector2(566, 311)
+position = Vector2(602, 265)
 scale = Vector2(0.7903226, 0.7903226)
 sprite_frames = SubResource("SpriteFrames_4qnc4")
 animation = &"walk_back"

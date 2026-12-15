@@ -1,0 +1,345 @@
+[gd_scene format=3 uid="uid://blapangan1kat"]
+
+[ext_resource type="Script" path="res://lapangan.gd" id="1_script"]
+[ext_resource type="Script" path="res://map_connector.gd" id="9_connector"]
+[ext_resource type="Texture2D" path="res://asset/maps/Props_Lapangan.png" id="2_map"]
+[ext_resource type="PackedScene" uid="uid://d30ebo7uakvax" path="res://character_body_2d.tscn" id="3_mc"]
+[ext_resource type="PackedScene" path="res://staff.tscn" id="4_staff"]
+[ext_resource type="Texture2D" path="res://asset/UI/talk/Panel NPC.png" id="5_npc_panel"]
+[ext_resource type="Texture2D" path="res://asset/UI/talk/Panel Perintah.png" id="6_command_panel"]
+[ext_resource type="Texture2D" path="res://asset/UI/soal/Panel Pertanyaan.png" id="7_question_panel"]
+[ext_resource type="Texture2D" path="res://asset/UI/soal/panel skor.png" id="8_score_panel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
+size = Vector2(1920, 210)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_bottom"]
+size = Vector2(1920, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_side"]
+size = Vector2(120, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_board"]
+size = Vector2(170, 135)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bin"]
+size = Vector2(50, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bench_top"]
+size = Vector2(140, 55)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bench_bottom"]
+size = Vector2(150, 55)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plant"]
+size = Vector2(60, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
+size = Vector2(165, 170)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(70, 220)
+
+[node name="Lapangan" type="Node2D"]
+script = ExtResource("1_script")
+camera_limits = Rect2i(0, 0, 1920, 720)
+mc_map_bounds = Rect2(140, 240, 1640, 360)
+
+[node name="Map" type="Sprite2D" parent="."]
+position = Vector2(960, 360)
+texture = ExtResource("2_map")
+
+[node name="MapBounds" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="Top" type="CollisionShape2D" parent="MapBounds"]
+position = Vector2(960, 105)
+shape = SubResource("RectangleShape2D_wall_top")
+
+[node name="Bottom" type="CollisionShape2D" parent="MapBounds"]
+position = Vector2(960, 665)
+shape = SubResource("RectangleShape2D_wall_bottom")
+
+[node name="Left" type="CollisionShape2D" parent="MapBounds"]
+position = Vector2(60, 360)
+shape = SubResource("RectangleShape2D_wall_side")
+
+[node name="Right" type="CollisionShape2D" parent="MapBounds"]
+position = Vector2(1860, 360)
+shape = SubResource("RectangleShape2D_wall_side")
+
+[node name="MapObjects" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="NoticeBoard" type="CollisionShape2D" parent="MapObjects"]
+position = Vector2(185, 135)
+shape = SubResource("RectangleShape2D_board")
+
+[node name="TrashBin" type="CollisionShape2D" parent="MapObjects"]
+position = Vector2(310, 180)
+shape = SubResource("RectangleShape2D_bin")
+
+[node name="TopLeftBench" type="CollisionShape2D" parent="MapObjects"]
+position = Vector2(570, 165)
+shape = SubResource("RectangleShape2D_bench_top")
+
+[node name="TopRightBench" type="CollisionShape2D" parent="MapObjects"]
+position = Vector2(1355, 165)
+shape = SubResource("RectangleShape2D_bench_top")
+
+[node name="BottomLeftBench" type="CollisionShape2D" parent="MapObjects"]
+position = Vector2(485, 620)
+shape = SubResource("RectangleShape2D_bench_bottom")
+
+[node name="BottomRightBench" type="CollisionShape2D" parent="MapObjects"]
+position = Vector2(1422, 620)
+shape = SubResource("RectangleShape2D_bench_bottom")
+
+[node name="PlantLeft" type="CollisionShape2D" parent="MapObjects"]
+position = Vector2(795, 160)
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="PlantRight" type="CollisionShape2D" parent="MapObjects"]
+position = Vector2(1105, 160)
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="TreeBottomLeft" type="CollisionShape2D" parent="MapObjects"]
+position = Vector2(200, 630)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="TreeBottomRight" type="CollisionShape2D" parent="MapObjects"]
+position = Vector2(1730, 630)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="MC" parent="." instance=ExtResource("3_mc")]
+position = Vector2(960, 300)
+scale = Vector2(0.39, 0.39)
+speed = 200.0
+
+[node name="Staff" parent="." instance=ExtResource("4_staff")]
+position = Vector2(1380, 480)
+scale = Vector2(0.45, 0.45)
+
+[node name="PerpusConnector" type="Area2D" parent="."]
+position = Vector2(1830, 420)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("9_connector")
+target_scene = "res://perpus.tscn"
+spawn_position = Vector2(200, 450)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PerpusConnector"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.75, 0.75)
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Hint" type="Label" parent="UI"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 760.0
+offset_bottom = 54.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Gerak: WASD / Panah   |   E: bicara   |   1-4: jawab   |   Esc: keluar"
+
+[node name="Info" type="Label" parent="UI"]
+offset_left = 13.0
+offset_top = 230.0
+offset_right = 749.0
+offset_bottom = 300.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Posisi MC: (0, 0)
+Kecepatan: 0 px/detik"
+
+[node name="ScorePanel" type="TextureRect" parent="UI"]
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 500.0
+offset_bottom = 220.0
+texture = ExtResource("8_score_panel")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ScorePoints" type="Label" parent="UI/ScorePanel"]
+anchor_left = 0.18
+anchor_top = 0.5
+anchor_right = 0.35
+anchor_bottom = 0.7
+theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreCoins" type="Label" parent="UI/ScorePanel"]
+anchor_left = 0.51
+anchor_top = 0.5
+anchor_right = 0.68
+anchor_bottom = 0.7
+theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreEnergy" type="Label" parent="UI/ScorePanel"]
+anchor_left = 0.82
+anchor_top = 0.5
+anchor_right = 0.97
+anchor_bottom = 0.7
+theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CommandPanel" type="TextureRect" parent="UI"]
+visible = false
+anchor_left = 0.1
+anchor_top = 1.0
+anchor_right = 0.59
+anchor_bottom = 1.0
+offset_top = -138.0
+offset_bottom = -5.0
+texture = ExtResource("6_command_panel")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SpeakerName" type="Label" parent="UI/CommandPanel"]
+anchor_left = 0.01
+anchor_top = 1.0
+anchor_right = 0.33
+anchor_bottom = 1.0
+offset_top = -122.0
+offset_bottom = -86.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogueText" type="Label" parent="UI/CommandPanel"]
+anchor_left = 0.04
+anchor_top = 1.0
+anchor_right = 0.97
+anchor_bottom = 1.0
+offset_top = -80.0
+offset_bottom = -7.0
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="QuestionPanel" type="TextureRect" parent="UI"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -635.0
+offset_top = 20.0
+offset_right = -65.0
+offset_bottom = 300.0
+texture = ExtResource("7_question_panel")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="QuestionTitle" type="Label" parent="UI/QuestionPanel"]
+anchor_left = 0.22
+anchor_top = 0.02
+anchor_right = 0.78
+anchor_bottom = 0.2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuestionPrompt" type="Label" parent="UI/QuestionPanel"]
+anchor_left = 0.08
+anchor_top = 0.24
+anchor_right = 0.55
+anchor_bottom = 0.76
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="QuestionFeedback" type="Label" parent="UI/QuestionPanel"]
+anchor_left = 0.08
+anchor_top = 0.77
+anchor_right = 0.55
+anchor_bottom = 0.92
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+vertical_alignment = 1
+
+[node name="AnswerOption1" type="Button" parent="UI/QuestionPanel"]
+anchor_left = 0.59
+anchor_top = 0.27
+anchor_right = 0.92
+anchor_bottom = 0.41
+flat = true
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+
+[node name="AnswerOption2" type="Button" parent="UI/QuestionPanel"]
+anchor_left = 0.59
+anchor_top = 0.43
+anchor_right = 0.92
+anchor_bottom = 0.57
+flat = true
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+
+[node name="AnswerOption3" type="Button" parent="UI/QuestionPanel"]
+anchor_left = 0.59
+anchor_top = 0.59
+anchor_right = 0.92
+anchor_bottom = 0.73
+flat = true
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+
+[node name="AnswerOption4" type="Button" parent="UI/QuestionPanel"]
+anchor_left = 0.59
+anchor_top = 0.75
+anchor_right = 0.92
+anchor_bottom = 0.89
+flat = true
+theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+
+[node name="NPCPanel" type="TextureRect" parent="UI"]
+visible = false
+anchor_top = 1.0
+anchor_right = 0.1
+anchor_bottom = 1.0
+offset_top = -132.0
+offset_bottom = -5.0
+texture = ExtResource("5_npc_panel")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Portrait" type="TextureRect" parent="UI/NPCPanel"]
+anchor_left = 0.14
+anchor_top = 0.2
+anchor_right = 0.86
+anchor_bottom = 0.86
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 6
