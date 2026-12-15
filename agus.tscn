@@ -115,11 +115,11 @@ motion_mode = 1
 script = ExtResource("6_mc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1280977592]
-position = Vector2(566, 311)
+position = Vector2(0, -65)
 shape = SubResource("CapsuleShape2D_agus")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1280977593]
-position = Vector2(566, 311)
-scale = Vector2(0.7903226, 0.7903226)
+position = Vector2(0, -65)
+scale = Vector2(0.45, 0.45)
 sprite_frames = SubResource("SpriteFrames_4qnc4")
 animation = &"walk_back"

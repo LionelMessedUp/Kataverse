@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://biljuy3rj81sv" path="res://asset/animation/MC man/walk_normalized/front/walk_0.png" id="1_idle"]
 [ext_resource type="Script" uid="uid://b28t33wsyxy3i" path="res://npc.gd" id="2_npc"]
+[ext_resource type="Texture2D" path="res://asset/UI/soal/tanda seru biru.png" id="3_question_indicator"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_npc"]
 animations = [{
@@ -71,15 +72,8 @@ theme_override_font_sizes/font_size = 22
 text = "Tekan E untuk bicara"
 horizontal_alignment = 1
 
-[node name="DialogueLabel" type="Label" parent="."]
+[node name="QuestionIndicator" type="Sprite2D" parent="."]
 visible = false
-offset_left = -280.0
-offset_top = -470.0
-offset_right = 280.0
-offset_bottom = -400.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 24
-text = "Halo!"
-horizontal_alignment = 1
-autowrap_mode = 2
+position = Vector2(70, -430)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("3_question_indicator")

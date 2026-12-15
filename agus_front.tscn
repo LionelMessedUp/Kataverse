@@ -31,19 +31,20 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agusfront"]
-radius = 86.0
-height = 296.0
+radius = 48.0
+height = 220.0
 
 [node name="agus_front" type="CharacterBody2D"]
+scale = Vector2(0.45, 0.45)
 motion_mode = 1
 collision_mask = 3
 script = ExtResource("6_mc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(566, 311)
+position = Vector2(0, -65)
 shape = SubResource("CapsuleShape2D_agusfront")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(566, 311)
+position = Vector2(0, -65)
 sprite_frames = SubResource("SpriteFrames_agusfront")
 animation = &"walk_front"
