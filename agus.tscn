@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cggg6b01ah4me"]
+[gd_scene format=3 uid="uid://byvbsmr35qnt0"]
 
 [ext_resource type="Texture2D" uid="uid://dym26yhs5my6y" path="res://asset/animation/MC woman/walk/back/walk_00.png" id="1_7b3r4"]
 [ext_resource type="Texture2D" uid="uid://4sv8p678xiqj" path="res://asset/animation/MC woman/walk/back/walk_00_flip.png" id="2_rkepp"]
@@ -21,6 +21,10 @@
 [ext_resource type="Texture2D" uid="uid://i6jrag04f38p" path="res://asset/animation/MC woman/walk/right/walk_02.png" id="19_r02"]
 [ext_resource type="Texture2D" uid="uid://cst7ybu33uha4" path="res://asset/animation/MC woman/walk/right/walk_03.png" id="20_r03"]
 [ext_resource type="Texture2D" uid="uid://b3hw6ggyoe5ph" path="res://asset/animation/MC woman/walk/right/walk_04.png" id="21_r04"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agus"]
+radius = 86.0
+height = 296.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4qnc4"]
 animations = [{
@@ -105,14 +109,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agus"]
-radius = 48.0
-height = 220.0
-
 [node name="agus" type="CharacterBody2D" unique_id=888408299]
-scale = Vector2(0.45, 0.45)
-motion_mode = 1
 collision_mask = 3
+motion_mode = 1
 script = ExtResource("6_mc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1280977592]

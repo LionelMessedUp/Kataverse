@@ -1,14 +1,9 @@
-[gd_scene format=3 uid="uid://cmvuq77ythkvc"]
+[gd_scene format=3 uid="uid://drg6wexswe37b"]
 
 [ext_resource type="Script" uid="uid://cvt7724q6p023" path="res://test_map.gd" id="1_test"]
 [ext_resource type="Texture2D" uid="uid://c6jdy4jgh7frm" path="res://asset/maps/Background homepage.png" id="2_map"]
 [ext_resource type="PackedScene" uid="uid://d30ebo7uakvax" path="res://character_body_2d.tscn" id="3_mc"]
 [ext_resource type="PackedScene" path="res://staff.tscn" id="4_staff"]
-[ext_resource type="Texture2D" path="res://asset/UI/talk/Panel NPC.png" id="5_npc_panel"]
-[ext_resource type="Texture2D" path="res://asset/UI/talk/Panel Perintah.png" id="6_command_panel"]
-[ext_resource type="PackedScene" path="res://guru.tscn" id="7_guru"]
-[ext_resource type="Texture2D" path="res://asset/UI/soal/Panel Pertanyaan.png" id="8_question_panel"]
-[ext_resource type="Texture2D" path="res://asset/UI/soal/panel skor.png" id="9_score_panel"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(2048, 32)
@@ -62,7 +57,7 @@ size = Vector2(2048, 95)
 script = ExtResource("1_test")
 
 [node name="Map" type="Sprite2D" parent="." unique_id=1042535655]
-position = Vector2(1024, 384)
+position = Vector2(1023, 391)
 texture = ExtResource("2_map")
 
 [node name="MapBounds" type="StaticBody2D" parent="." unique_id=1110193576]
@@ -173,12 +168,12 @@ shape = SubResource("RectangleShape2D_inner_bottom")
 
 [node name="MC" parent="." unique_id=181698595 instance=ExtResource("3_mc")]
 position = Vector2(1013.00006, 397)
+scale = Vector2(0.39, 0.39)
+speed = 200.0
 
 [node name="Staff" parent="." unique_id=384812260 instance=ExtResource("4_staff")]
 position = Vector2(520, 450)
-
-[node name="Guru" parent="." instance=ExtResource("7_guru")]
-position = Vector2(760, 450)
+scale = Vector2(0.45, 0.45)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=258589725]
 zoom = Vector2(0.75, 0.75)
@@ -188,212 +183,22 @@ position_smoothing_speed = 10.0
 [node name="UI" type="CanvasLayer" parent="." unique_id=2052177735]
 
 [node name="Hint" type="Label" parent="UI" unique_id=2114075943]
-offset_left = 20.0
-offset_top = 8.0
-offset_right = 510.0
-offset_bottom = 40.0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 760.0
+offset_bottom = 54.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 18
-text = "Gerak: WASD/Panah | E: bicara | 1-4: jawab | Esc: keluar"
+theme_override_font_sizes/font_size = 24
+text = "Gerak: WASD / Panah   |   E: bicara   |   Esc: keluar"
 
 [node name="Info" type="Label" parent="UI" unique_id=1404562820]
-offset_left = 20.0
-offset_top = 185.0
-offset_right = 480.0
-offset_bottom = 255.0
+offset_left = 13.0
+offset_top = 44.0
+offset_right = 749.0
+offset_bottom = 114.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 20
 text = "Posisi MC: (0, 0)
 Kecepatan: 0 px/detik"
-
-[node name="ScorePanel" type="TextureRect" parent="UI"]
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 20.0
-offset_top = 38.0
-offset_right = 500.0
-offset_bottom = 198.0
-texture = ExtResource("9_score_panel")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="ScorePoints" type="Label" parent="UI/ScorePanel"]
-anchor_left = 0.18
-anchor_top = 0.5
-anchor_right = 0.35
-anchor_bottom = 0.7
-theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 22
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ScoreCoins" type="Label" parent="UI/ScorePanel"]
-anchor_left = 0.51
-anchor_top = 0.5
-anchor_right = 0.68
-anchor_bottom = 0.7
-theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 22
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ScoreEnergy" type="Label" parent="UI/ScorePanel"]
-anchor_left = 0.82
-anchor_top = 0.5
-anchor_right = 0.97
-anchor_bottom = 0.7
-theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 22
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="CommandPanel" type="TextureRect" parent="UI"]
-visible = false
-anchor_left = 0.1
-anchor_top = 1.0
-anchor_right = 0.59
-anchor_bottom = 1.0
-offset_top = -138.0
-offset_bottom = -5.0
-texture = ExtResource("6_command_panel")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="SpeakerName" type="Label" parent="UI/CommandPanel"]
-anchor_left = 0.01
-anchor_top = 1.0
-anchor_right = 0.33
-anchor_bottom = 1.0
-offset_top = -122.0
-offset_bottom = -86.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 20
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="DialogueText" type="Label" parent="UI/CommandPanel"]
-anchor_left = 0.04
-anchor_top = 1.0
-anchor_right = 0.97
-anchor_bottom = 1.0
-offset_top = -80.0
-offset_bottom = -7.0
-theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 22
-autowrap_mode = 2
-vertical_alignment = 1
-
-[node name="QuestionPanel" type="TextureRect" parent="UI"]
-visible = false
-anchor_left = 1.0
-anchor_top = 0.0
-anchor_right = 1.0
-anchor_bottom = 0.0
-offset_left = -635.0
-offset_top = 20.0
-offset_right = -65.0
-offset_bottom = 300.0
-texture = ExtResource("8_question_panel")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="QuestionTitle" type="Label" parent="UI/QuestionPanel"]
-anchor_left = 0.22
-anchor_top = 0.02
-anchor_right = 0.78
-anchor_bottom = 0.2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 24
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="QuestionPrompt" type="Label" parent="UI/QuestionPanel"]
-anchor_left = 0.08
-anchor_top = 0.24
-anchor_right = 0.55
-anchor_bottom = 0.76
-theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 24
-autowrap_mode = 2
-vertical_alignment = 1
-
-[node name="QuestionFeedback" type="Label" parent="UI/QuestionPanel"]
-anchor_left = 0.08
-anchor_top = 0.77
-anchor_right = 0.55
-anchor_bottom = 0.92
-theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 20
-autowrap_mode = 2
-vertical_alignment = 1
-
-[node name="AnswerOption1" type="Button" parent="UI/QuestionPanel"]
-anchor_left = 0.59
-anchor_top = 0.27
-anchor_right = 0.92
-anchor_bottom = 0.41
-flat = true
-theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
-theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
-theme_override_font_sizes/font_size = 22
-vertical_alignment = 1
-
-[node name="AnswerOption2" type="Button" parent="UI/QuestionPanel"]
-anchor_left = 0.59
-anchor_top = 0.43
-anchor_right = 0.92
-anchor_bottom = 0.57
-flat = true
-theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
-theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
-theme_override_font_sizes/font_size = 22
-vertical_alignment = 1
-
-[node name="AnswerOption3" type="Button" parent="UI/QuestionPanel"]
-anchor_left = 0.59
-anchor_top = 0.59
-anchor_right = 0.92
-anchor_bottom = 0.73
-flat = true
-theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
-theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
-theme_override_font_sizes/font_size = 22
-vertical_alignment = 1
-
-[node name="AnswerOption4" type="Button" parent="UI/QuestionPanel"]
-anchor_left = 0.59
-anchor_top = 0.75
-anchor_right = 0.92
-anchor_bottom = 0.89
-flat = true
-theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
-theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
-theme_override_font_sizes/font_size = 22
-vertical_alignment = 1
-
-[node name="NPCPanel" type="TextureRect" parent="UI"]
-visible = false
-anchor_left = 0.0
-anchor_top = 1.0
-anchor_right = 0.1
-anchor_bottom = 1.0
-offset_top = -132.0
-offset_bottom = -5.0
-texture = ExtResource("5_npc_panel")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="Portrait" type="TextureRect" parent="UI/NPCPanel"]
-anchor_left = 0.14
-anchor_top = 0.2
-anchor_right = 0.86
-anchor_bottom = 0.86
-texture_filter = 1
-expand_mode = 1
-stretch_mode = 6
