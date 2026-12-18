@@ -124,7 +124,7 @@ speed = 200.0
 position = Vector2(1440, 340)
 question = "Kata \"sekolah\" terdiri dari berapa suku kata?"
 question_intro = "Pilih jawaban yang paling tepat!"
-answer_options = PackedStringArray("1 suku kata", "2 suku kata", "3 suku kata", "4 suku kata")
+answer_options_text = "1 suku kata|2 suku kata|3 suku kata|4 suku kata"
 correct_answer_index = 2
 
 [node name="LapanganConnector" type="Area2D" parent="." unique_id=180451957]

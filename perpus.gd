@@ -9,12 +9,9 @@ extends "res://test_map.gd"
 
 const SUSUN_HINT := "Susun kata-kata di bawah menjadi kalimat yang berhubungan dengan perpustakaan!"
 
-@export var susun_words: PackedStringArray = [
-	"guru",
-	"membaca",
-	"di",
-	"perpustakaan",
-]
+@export var susun_words_text: String = ""
+
+var susun_words: PackedStringArray = PackedStringArray()
 
 @onready var susun_panel: TextureRect = $UI/SusunPanel
 @onready var susun_banner: Label = $UI/SusunPanel/BannerLabel
@@ -31,6 +28,7 @@ var _word_buttons: Array[Button] = []
 
 func _ready() -> void:
 	super._ready()
+	susun_words = _parse_susun_words(susun_words_text)
 	susun_panel.hide()
 	susun_slots_mask.hide()
 	susun_banner.text = "PERTANYAAN"
@@ -49,6 +47,7 @@ func _on_npc_talked_to(npc: Node) -> void:
 	if str(npc.get("question")).is_empty():
 		return
 
+	_active_question_npc = npc
 	question_panel.hide()
 	_susun_answer = ""
 	susun_feedback.text = ""
@@ -150,6 +149,7 @@ func _on_susun_submit() -> void:
 	_energy -= ENERGY_COST_PER_ANSWER
 	_update_score_display()
 	if _susun_answer != _join_words(susun_words):
+		_reset_susun_words()
 		_show_susun_status("Belum tepat, coba susun lagi!")
 		return
 
@@ -158,6 +158,19 @@ func _on_susun_submit() -> void:
 	_active_question_npc.call(
 		"submit_answer", int(_active_question_npc.get("correct_answer_index"))
 	)
+
+
+func _parse_susun_words(text: String) -> PackedStringArray:
+	var words := PackedStringArray()
+	for part in text.split("|", false):
+		words.append(part.strip_edges())
+	return words
+
+
+func _reset_susun_words() -> void:
+	_susun_answer = ""
+	for button in _word_buttons:
+		button.disabled = false
 
 
 func _show_susun_status(message: String) -> void:

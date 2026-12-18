@@ -205,7 +205,10 @@ func _on_npc_talked_to(npc: Node) -> void:
 				answer_options[index].show()
 			else:
 				answer_options[index].hide()
-		if _energy < ENERGY_COST_PER_ANSWER:
+		if choices.is_empty():
+			question_feedback.text = "Soal ini belum memiliki pilihan jawaban."
+			_active_question_npc = null
+		elif _energy < ENERGY_COST_PER_ANSWER:
 			question_feedback.text = "Energi habis! Kamu tidak bisa menjawab soal."
 		question_panel.show()
 

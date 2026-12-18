@@ -13,9 +13,11 @@ signal answer_submitted(npc: Node, is_correct: bool)
 @export var dialogue_duration: float = 3.0
 @export_multiline var question: String = ""
 @export_multiline var question_intro: String = "Pilih jawaban yang paling tepat."
-@export var answer_options: PackedStringArray = []
+@export var answer_options_text: String = ""
 @export_range(0, 3) var correct_answer_index: int = 0
 @export var tint: Color = Color(0.75, 0.88, 1.0, 1.0)
+
+var answer_options: PackedStringArray = PackedStringArray()
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var name_label: Label = $NameLabel
@@ -29,6 +31,7 @@ var _waiting_for_answer := false
 
 
 func _ready() -> void:
+	answer_options = _parse_answer_options(answer_options_text)
 	name_label.text = npc_name
 	name_label.hide()
 	sprite.modulate = tint
@@ -81,6 +84,13 @@ func _talk() -> void:
 	_waiting_for_answer = not question.is_empty()
 	_dialogue_time_left = 0.0 if _waiting_for_answer else dialogue_duration
 	talked_to.emit(self)
+
+
+func _parse_answer_options(text: String) -> PackedStringArray:
+	var options := PackedStringArray()
+	for part in text.split("|", false):
+		options.append(part.strip_edges())
+	return options
 
 
 func submit_answer(answer_index: int) -> void:

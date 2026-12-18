@@ -184,7 +184,7 @@ speed = 200.0
 [node name="Guru" parent="." instance=ExtResource("7_guru")]
 position = Vector2(760, 450)
 question = "Huruf pertama dari kata \"bola\" adalah ..."
-answer_options = PackedStringArray("a", "b", "c", "d")
+answer_options_text = "a|b|c|d"
 correct_answer_index = 1
 
 [node name="StairsConnector" type="Area2D" parent="."]

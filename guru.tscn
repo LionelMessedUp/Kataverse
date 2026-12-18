@@ -36,7 +36,7 @@ dialogue = "Selamat pagi, murid! Jangan lupa belajar Bahasa Indonesia ya."
 dialogue_duration = 5.0
 question = "Kata baku dari \"cabe\" adalah..."
 question_intro = "Pilih jawaban yang paling tepat!"
-answer_options = PackedStringArray("cabai", "cabei", "cabay", "cabe")
+answer_options_text = "cabai|cabei|cabay|cabe"
 correct_answer_index = 0
 tint = Color(1, 1, 1, 1)
 
