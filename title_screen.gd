@@ -32,6 +32,7 @@ func _ready() -> void:
 
 
 func _on_play_pressed() -> void:
+	Game.play_music()
 	character_select_panel.show()
 
 
