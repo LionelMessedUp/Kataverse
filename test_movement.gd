@@ -13,8 +13,6 @@ const AXIS_COLOR := Color(0.35, 0.85, 1.0, 0.5)
 @onready var mc_woman: CharacterBody2D = $MCWoman
 @onready var mc_collision: CollisionShape2D = $MC/CollisionShape2D
 @onready var mc_woman_collision: CollisionShape2D = $MCWoman/CollisionShape2D
-@onready var mc_visual: AnimatedSprite2D = $MC/AnimatedSprite2D
-@onready var mc_woman_visual: AnimatedSprite2D = $MCWoman/AnimatedSprite2D
 @onready var camera: Camera2D = $Camera2D
 @onready var info: Label = $UI/Info
 @onready var hint: Label = $UI/Hint
@@ -27,7 +25,9 @@ const AXIS_COLOR := Color(0.35, 0.85, 1.0, 0.5)
 @onready var back_to_mc_button: Button = $UI/NPCPanel/VBoxContainer/BackButton
 
 var active_player: CharacterBody2D
-var active_visual: AnimatedSprite2D
+var active_anchor_offset := Vector2.ZERO
+var mc_anchor_offset := Vector2.ZERO
+var mc_woman_anchor_offset := Vector2.ZERO
 var npcs: Array[Node2D] = []
 var focused_npc: Node2D
 
@@ -50,16 +50,20 @@ func _ready() -> void:
 
 	hint.hide()
 	info.hide()
-	camera.global_position = (mc_visual.global_position + mc_woman_visual.global_position) * 0.5
+	mc_anchor_offset = $MC/AnimatedSprite2D.global_position - mc.global_position
+	mc_woman_anchor_offset = $MCWoman/AnimatedSprite2D.global_position - mc_woman.global_position
+	camera.global_position = (
+		mc.global_position + mc_anchor_offset + mc_woman.global_position + mc_woman_anchor_offset
+	) * 0.5
 	camera.reset_smoothing()
 
 
 func _on_mc_selected() -> void:
-	_select_player(mc, mc_woman, mc_collision, mc_woman_collision, mc_visual)
+	_select_player(mc, mc_woman, mc_collision, mc_woman_collision, mc_anchor_offset)
 
 
 func _on_mc_woman_selected() -> void:
-	_select_player(mc_woman, mc, mc_woman_collision, mc_collision, mc_woman_visual)
+	_select_player(mc_woman, mc, mc_woman_collision, mc_collision, mc_woman_anchor_offset)
 
 
 func _select_player(
@@ -67,10 +71,10 @@ func _select_player(
 	other: CharacterBody2D,
 	selected_collision: CollisionShape2D,
 	other_collision: CollisionShape2D,
-	selected_visual: AnimatedSprite2D
+	anchor_offset: Vector2
 ) -> void:
 	active_player = selected
-	active_visual = selected_visual
+	active_anchor_offset = anchor_offset
 	selected.set_physics_process(true)
 	selected_collision.set_deferred("disabled", false)
 	other.set_physics_process(false)
@@ -80,7 +84,7 @@ func _select_player(
 	npc_panel.show()
 	hint.show()
 	info.show()
-	camera.global_position = active_visual.global_position
+	camera.global_position = active_player.global_position + active_anchor_offset
 	camera.reset_smoothing()
 
 
@@ -130,7 +134,7 @@ func _on_back_to_mc_pressed() -> void:
 		active_player.set_physics_process(true)
 	npc_list.deselect_all()
 	_refresh_npc_anim_label()
-	camera.global_position = active_visual.global_position
+	camera.global_position = active_player.global_position + active_anchor_offset
 	camera.reset_smoothing()
 
 
@@ -202,7 +206,7 @@ func _process(_delta: float) -> void:
 	if active_player == null:
 		return
 
-	camera.global_position = active_visual.global_position
+	camera.global_position = active_player.global_position + active_anchor_offset
 	info.text = "Posisi MC: (%.0f, %.0f)\nKecepatan: %.0f px/detik" % [
 		active_player.global_position.x,
 		active_player.global_position.y,

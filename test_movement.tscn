@@ -24,6 +24,7 @@ scale = Vector2(1, 1)
 
 [node name="MCWoman" parent="." unique_id=1545717094 instance=ExtResource("5_mcwoman")]
 position = Vector2(-400, 0)
+scale = Vector2(1, 1)
 
 [node name="Guru" parent="." unique_id=1222002481 instance=ExtResource("3_guru")]
 position = Vector2(900, 389)

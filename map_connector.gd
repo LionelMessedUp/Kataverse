@@ -16,4 +16,4 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	Game.next_spawn_position = spawn_position
 	Game.has_next_spawn = spawn_position != Vector2.ZERO
-	get_tree().change_scene_to_file(target_scene)
+	get_tree().change_scene_to_file.call_deferred(target_scene)

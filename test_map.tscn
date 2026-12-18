@@ -8,7 +8,9 @@
 [ext_resource type="Texture2D" path="res://asset/UI/talk/Panel Perintah.png" id="6_command_panel"]
 [ext_resource type="PackedScene" path="res://guru.tscn" id="7_guru"]
 [ext_resource type="Texture2D" path="res://asset/UI/soal/Panel Pertanyaan.png" id="8_question_panel"]
-[ext_resource type="Texture2D" path="res://asset/UI/soal/panel skor.png" id="9_score_panel"]
+[ext_resource type="Texture2D" uid="uid://d1l1ws0pecoe4" path="res://revisi/hud-pixel-8bit-text.png" id="9_score_panel"]
+[ext_resource type="Texture2D" uid="uid://cw864oxs5p28l" path="res://revisi/arrow-down.png" id="11_arrow_down"]
+[ext_resource type="Script" path="res://arrow_indicator.gd" id="12_arrow_indicator"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(2048, 32)
@@ -176,11 +178,14 @@ shape = SubResource("RectangleShape2D_inner_bottom")
 
 [node name="MC" parent="." unique_id=181698595 instance=ExtResource("3_mc")]
 position = Vector2(1013.00006, 397)
-scale = Vector2(0.39, 0.39)
+scale = Vector2(0.33, 0.33)
 speed = 200.0
 
 [node name="Guru" parent="." instance=ExtResource("7_guru")]
 position = Vector2(760, 450)
+question = "Huruf pertama dari kata \"bola\" adalah ..."
+answer_options = PackedStringArray("a", "b", "c", "d")
+correct_answer_index = 1
 
 [node name="StairsConnector" type="Area2D" parent="."]
 position = Vector2(985, 700)
@@ -188,10 +193,16 @@ collision_layer = 0
 collision_mask = 1
 script = ExtResource("10_connector")
 target_scene = "res://lapangan.tscn"
-spawn_position = Vector2(960, 300)
+spawn_position = Vector2(960, 360)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StairsConnector"]
 shape = SubResource("RectangleShape2D_stairs")
+
+[node name="LapanganArrow" type="Sprite2D" parent="StairsConnector"]
+position = Vector2(0, -95)
+scale = Vector2(0.048, 0.048)
+script = ExtResource("12_arrow_indicator")
+texture = ExtResource("11_arrow_down")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=258589725]
 zoom = Vector2(0.75, 0.75)
@@ -201,16 +212,23 @@ position_smoothing_speed = 10.0
 [node name="UI" type="CanvasLayer" parent="." unique_id=2052177735]
 
 [node name="Hint" type="Label" parent="UI" unique_id=2114075943]
-offset_left = 24.0
-offset_top = 18.0
-offset_right = 760.0
-offset_bottom = 54.0
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -434.0
+offset_top = -48.0
+offset_right = -24.0
+offset_bottom = -16.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
 text = "Gerak: WASD / Panah   |   E: bicara   |   1-4: jawab   |   Esc: keluar"
+horizontal_alignment = 1
 
 [node name="Info" type="Label" parent="UI" unique_id=1404562820]
+visible = false
 offset_left = 13.0
 offset_top = 230.0
 offset_right = 749.0
@@ -222,41 +240,45 @@ text = "Posisi MC: (0, 0)
 Kecepatan: 0 px/detik"
 
 [node name="ScorePanel" type="TextureRect" parent="UI"]
-offset_left = 20.0
-offset_top = 60.0
-offset_right = 500.0
-offset_bottom = 220.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+offset_left = -250.0
+offset_top = 12.0
+offset_right = 250.0
+offset_bottom = 104.0
 texture = ExtResource("9_score_panel")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="ScorePoints" type="Label" parent="UI/ScorePanel"]
-anchor_left = 0.18
-anchor_top = 0.5
-anchor_right = 0.35
-anchor_bottom = 0.7
-theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 22
+anchor_left = 0.1681
+anchor_top = 0.39
+anchor_right = 0.298
+anchor_bottom = 0.76
+theme_override_colors/font_color = Color(0.29, 0.184, 0.11, 1)
+theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ScoreCoins" type="Label" parent="UI/ScorePanel"]
-anchor_left = 0.51
-anchor_top = 0.5
-anchor_right = 0.68
-anchor_bottom = 0.7
-theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 22
+anchor_left = 0.508
+anchor_top = 0.39
+anchor_right = 0.6341
+anchor_bottom = 0.76
+theme_override_colors/font_color = Color(0.29, 0.184, 0.11, 1)
+theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ScoreEnergy" type="Label" parent="UI/ScorePanel"]
-anchor_left = 0.82
-anchor_top = 0.5
-anchor_right = 0.97
-anchor_bottom = 0.7
-theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 22
+anchor_left = 0.8002
+anchor_top = 0.39
+anchor_right = 0.9931
+anchor_bottom = 0.76
+theme_override_colors/font_color = Color(0.29, 0.184, 0.11, 1)
+theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -264,13 +286,13 @@ vertical_alignment = 1
 visible = false
 anchor_left = 0.1
 anchor_top = 1.0
-anchor_right = 0.59
+anchor_right = 0.5819
 anchor_bottom = 1.0
 offset_top = -138.0
 offset_bottom = -5.0
 texture = ExtResource("6_command_panel")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 5
 
 [node name="SpeakerName" type="Label" parent="UI/CommandPanel"]
 anchor_left = 0.01
@@ -287,12 +309,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="DialogueText" type="Label" parent="UI/CommandPanel"]
-anchor_left = 0.04
+anchor_left = 0.06
 anchor_top = 1.0
-anchor_right = 0.97
+anchor_right = 0.94
 anchor_bottom = 1.0
-offset_top = -80.0
-offset_bottom = -7.0
+offset_top = -83.0
+offset_bottom = -22.0
 theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
 theme_override_font_sizes/font_size = 22
 autowrap_mode = 2
@@ -300,12 +322,17 @@ vertical_alignment = 1
 
 [node name="QuestionPanel" type="TextureRect" parent="UI"]
 visible = false
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -635.0
-offset_top = 20.0
-offset_right = -65.0
-offset_bottom = 300.0
+anchors_preset = -1
+anchor_left = 0.555
+anchor_top = 0.4
+anchor_right = 0.555
+anchor_bottom = 0.4
+offset_left = -285.0
+offset_top = -140.0
+offset_right = 285.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("8_question_panel")
 expand_mode = 1
 stretch_mode = 6

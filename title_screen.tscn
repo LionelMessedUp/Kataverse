@@ -6,14 +6,15 @@
 [ext_resource type="Texture2D" path="res://asset/title screen/button play, menu, exit.png" id="4_buttons"]
 [ext_resource type="Texture2D" path="res://asset/title screen/panel pertanyaan kalo mau keluar.png" id="5_exit_panel"]
 [ext_resource type="Texture2D" path="res://asset/title screen/Pixel Art Settings and Sound Icons.png" id="6_icons"]
+[ext_resource type="Texture2D" uid="uid://hvqv62r7g868" path="res://revisi/ui-pilih-karakter-pixel-8bit.png" id="7_select_panel"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_play"]
 atlas = ExtResource("4_buttons")
-region = Rect2(0, 0, 1536, 341)
+region = Rect2(0, 0, 1536, 365)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_menu"]
 atlas = ExtResource("4_buttons")
-region = Rect2(0, 341, 1536, 341)
+region = Rect2(0, 365, 1536, 317)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_exit"]
 atlas = ExtResource("4_buttons")
@@ -180,7 +181,7 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 text = "Tutup"
 
-[node name="CharacterSelectPanel" type="PanelContainer" parent="."]
+[node name="CharacterSelectPanel" type="Control" parent="."]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -189,39 +190,40 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -230.0
-offset_top = -130.0
+offset_top = -132.0
 offset_right = 230.0
-offset_bottom = 130.0
+offset_bottom = 132.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_menu")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CharacterSelectPanel"]
-layout_mode = 2
-theme_override_constants/separation = 24
+[node name="PanelTexture" type="TextureRect" parent="CharacterSelectPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_select_panel")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Title" type="Label" parent="CharacterSelectPanel/VBoxContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Pilih Karakter"
-horizontal_alignment = 1
+[node name="MaleButton" type="Button" parent="CharacterSelectPanel"]
+layout_mode = 0
+anchor_left = 0.0373
+anchor_top = 0.318
+anchor_right = 0.4696
+anchor_bottom = 0.5702
+flat = true
+focus_mode = 0
 
-[node name="Buttons" type="HBoxContainer" parent="CharacterSelectPanel/VBoxContainer"]
-layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 24
-
-[node name="MaleButton" type="Button" parent="CharacterSelectPanel/VBoxContainer/Buttons"]
-custom_minimum_size = Vector2(190, 56)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Laki-laki"
-
-[node name="FemaleButton" type="Button" parent="CharacterSelectPanel/VBoxContainer/Buttons"]
-custom_minimum_size = Vector2(190, 56)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Perempuan"
+[node name="FemaleButton" type="Button" parent="CharacterSelectPanel"]
+layout_mode = 0
+anchor_left = 0.5294
+anchor_top = 0.318
+anchor_right = 0.9622
+anchor_bottom = 0.5702
+flat = true
+focus_mode = 0
 
 [node name="ExitPanel" type="Control" parent="."]
 visible = false

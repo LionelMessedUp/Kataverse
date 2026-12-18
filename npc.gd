@@ -33,7 +33,7 @@ func _ready() -> void:
 	name_label.hide()
 	sprite.modulate = tint
 	prompt_label.hide()
-	question_indicator.visible = not question.is_empty() and not answer_options.is_empty()
+	question_indicator.visible = not question.is_empty()
 	interaction_area.body_entered.connect(_on_interaction_body_entered)
 	interaction_area.body_exited.connect(_on_interaction_body_exited)
 	sprite.play(&"idle")
@@ -78,15 +78,18 @@ func _on_interaction_body_exited(body: Node2D) -> void:
 
 func _talk() -> void:
 	prompt_label.hide()
-	_waiting_for_answer = not question.is_empty() and not answer_options.is_empty()
+	_waiting_for_answer = not question.is_empty()
 	_dialogue_time_left = 0.0 if _waiting_for_answer else dialogue_duration
 	talked_to.emit(self)
 
 
 func submit_answer(answer_index: int) -> void:
-	if not _waiting_for_answer or answer_index < 0 or answer_index >= answer_options.size():
+	if not _waiting_for_answer:
+		return
+	if not answer_options.is_empty() and (answer_index < 0 or answer_index >= answer_options.size()):
 		return
 
 	_waiting_for_answer = false
 	_dialogue_time_left = dialogue_duration
-	answer_submitted.emit(self, answer_index == correct_answer_index)
+	var is_correct := answer_options.is_empty() or answer_index == correct_answer_index
+	answer_submitted.emit(self, is_correct)

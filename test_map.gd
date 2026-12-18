@@ -1,6 +1,8 @@
 extends Node2D
 
 const MC_FEMALE_SCENE := preload("res://mc_woman.tscn")
+const MC_SCRIPT := preload("res://mc.gd")
+const IDLE_REFERENCE_ANIMATION: StringName = &"idle_front"
 
 @onready var mc: CharacterBody2D = $MC
 @onready var camera: Camera2D = $Camera2D
@@ -38,17 +40,19 @@ var _active_question_npc: Node
 var _points := 0
 var _coins := 0
 var _energy := MAX_ENERGY
+var _visual_anchor_offset := Vector2.ZERO
 
 
 func _ready() -> void:
 	_apply_selected_mc()
+	_visual_anchor_offset = visual.global_position - mc.global_position
 	camera.limit_left = camera_limits.position.x
 	camera.limit_top = camera_limits.position.y
 	camera.limit_right = camera_limits.end.x
 	camera.limit_bottom = camera_limits.end.y
 	mc.use_map_bounds = true
 	mc.map_bounds = mc_map_bounds
-	camera.global_position = visual.global_position
+	camera.global_position = mc.global_position + _visual_anchor_offset
 	camera.reset_smoothing()
 	for npc in get_tree().get_nodes_in_group("npc"):
 		npc.connect("talked_to", _on_npc_talked_to)
@@ -76,13 +80,14 @@ func _apply_selected_mc() -> void:
 	var male_shape: CollisionShape2D = mc.get_node("CollisionShape2D")
 	var female_shape: CollisionShape2D = female.get_node("CollisionShape2D")
 	female_shape.position = male_shape.position
+	female_shape.scale = male_shape.scale
 	female_shape.shape = male_shape.shape
 
 	var male_sprite: AnimatedSprite2D = mc.get_node("AnimatedSprite2D")
 	var female_sprite: AnimatedSprite2D = female.get_node("AnimatedSprite2D")
 	female_sprite.position = male_sprite.position
-	var male_frame := male_sprite.sprite_frames.get_frame_texture(male_sprite.animation, 0)
-	var female_frame := female_sprite.sprite_frames.get_frame_texture(female_sprite.animation, 0)
+	var male_frame := _reference_frame_texture(male_sprite)
+	var female_frame := _reference_frame_texture(female_sprite)
 	var male_measure := _measure_character(male_frame)
 	var female_measure := _measure_character(female_frame)
 	var size_ratio := float(male_measure.height) / maxf(float(female_measure.height), 1.0)
@@ -106,38 +111,34 @@ func _apply_next_spawn() -> void:
 		Game.has_next_spawn = false
 
 
-func _measure_character(texture: Texture2D) -> Dictionary:
-	var image := texture.get_image()
-	if image == null:
-		return {"height": float(texture.get_height()), "feet_offset": 0.0}
-	if image.is_compressed():
-		image.decompress()
+func _reference_frame_texture(sprite: AnimatedSprite2D) -> Texture2D:
+	var frames := sprite.sprite_frames
+	if frames == null:
+		return null
+	var animation := IDLE_REFERENCE_ANIMATION
+	if not frames.has_animation(animation):
+		var names := frames.get_animation_names()
+		if names.is_empty():
+			return null
+		animation = StringName(names[0])
+	if frames.get_frame_count(animation) <= 0:
+		return null
+	return frames.get_frame_texture(animation, 0)
 
-	var frame_height := float(image.get_height())
-	var top := frame_height
-	var bottom := -1.0
-	for y in image.get_height():
-		for x in image.get_width():
-			if image.get_pixel(x, y).a > 0.1:
-				top = minf(top, float(y))
-				bottom = maxf(bottom, float(y))
-				break
-	if bottom <= top:
-		return {"height": frame_height, "feet_offset": 0.0}
-	return {
-		"height": bottom - top + 1.0,
-		"feet_offset": bottom + 0.5 - frame_height * 0.5,
-	}
+
+func _measure_character(texture: Texture2D) -> Dictionary:
+	return MC_SCRIPT.measure_frame(texture)
 
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
 		get_tree().quit()
 
-	camera.global_position = visual.global_position
+	var anchor_position := mc.global_position + _visual_anchor_offset
+	camera.global_position = anchor_position
 	info.text = "Posisi MC: (%.0f, %.0f)\nKecepatan: %.0f px/detik" % [
-		visual.global_position.x,
-		visual.global_position.y,
+		anchor_position.x,
+		anchor_position.y,
 		mc.velocity.length(),
 	]
 
@@ -270,15 +271,13 @@ func _on_npc_answer_submitted(npc: Node, is_correct: bool) -> void:
 	_active_question_npc = null
 	for answer_option in answer_options:
 		answer_option.disabled = true
-	var choices: PackedStringArray = npc.get("answer_options")
 	if is_correct:
 		_points += POINTS_PER_CORRECT_ANSWER
 		_coins += COINS_PER_CORRECT_ANSWER
 		_update_score_display()
 		question_feedback.text = "Benar! Jawabanmu tepat."
 	else:
-		var correct_index := int(npc.get("correct_answer_index"))
-		question_feedback.text = "Belum tepat. Jawaban yang benar: %s." % choices[correct_index]
+		question_feedback.text = "Jawaban belum tepat"
 
 
 func _on_npc_dialogue_finished(npc: Node) -> void:

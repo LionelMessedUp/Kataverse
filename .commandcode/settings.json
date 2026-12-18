@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "mcp__godot__script_check"
+      "mcp__godot__script_check",
+      "powershell",
+      "Shell(godot:*)",
+      "Shell(sed:*)"
     ],
     "deny": [],
     "defaultMode": "default"

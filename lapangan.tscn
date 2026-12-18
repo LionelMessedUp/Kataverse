@@ -1,17 +1,24 @@
 [gd_scene format=3 uid="uid://blapangan1kat"]
 
-[ext_resource type="Script" path="res://lapangan.gd" id="1_script"]
-[ext_resource type="Script" path="res://map_connector.gd" id="9_connector"]
-[ext_resource type="Texture2D" path="res://asset/maps/Props_Lapangan.png" id="2_map"]
+[ext_resource type="Script" uid="uid://cxexkg3gatia4" path="res://lapangan.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bdw35aqky6i7i" path="res://asset/maps/Props_Lapangan.png" id="2_map"]
 [ext_resource type="PackedScene" uid="uid://d30ebo7uakvax" path="res://character_body_2d.tscn" id="3_mc"]
 [ext_resource type="PackedScene" path="res://staff.tscn" id="4_staff"]
-[ext_resource type="Texture2D" path="res://asset/UI/talk/Panel NPC.png" id="5_npc_panel"]
-[ext_resource type="Texture2D" path="res://asset/UI/talk/Panel Perintah.png" id="6_command_panel"]
-[ext_resource type="Texture2D" path="res://asset/UI/soal/Panel Pertanyaan.png" id="7_question_panel"]
-[ext_resource type="Texture2D" path="res://asset/UI/soal/panel skor.png" id="8_score_panel"]
+[ext_resource type="Texture2D" uid="uid://w644vfokypsn" path="res://asset/UI/talk/Panel NPC.png" id="5_npc_panel"]
+[ext_resource type="Texture2D" uid="uid://wsum5o32cctn" path="res://asset/UI/talk/Panel Perintah.png" id="6_command_panel"]
+[ext_resource type="Texture2D" uid="uid://cjmqgjlqu23bg" path="res://asset/UI/soal/Panel Pertanyaan.png" id="7_question_panel"]
+[ext_resource type="Texture2D" uid="uid://d1l1ws0pecoe4" path="res://revisi/hud-pixel-8bit-text.png" id="8_score_panel"]
+[ext_resource type="Script" uid="uid://xl8hwhh8l7gv" path="res://map_connector.gd" id="9_connector"]
+[ext_resource type="Texture2D" uid="uid://c5f2p3srq06td" path="res://revisi/arrow-right.png" id="10_arrow_right"]
+[ext_resource type="Texture2D" uid="uid://dp83h6q5skypx" path="res://revisi/arrow-left.png" id="11_arrow_left"]
+[ext_resource type="Script" uid="uid://bvob2300ytudx" path="res://arrow_indicator.gd" id="12_arrow_indicator"]
+[ext_resource type="Texture2D" uid="uid://bt6brmdlrvdy8" path="res://revisi/arrow-up.png" id="13_arrow_up"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
-size = Vector2(1920, 210)
+size = Vector2(800, 210)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top_right"]
+size = Vector2(800, 210)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_bottom"]
 size = Vector2(1920, 110)
@@ -37,118 +44,173 @@ size = Vector2(60, 60)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
 size = Vector2(165, 170)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
-size = Vector2(70, 220)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(60, 320)
 
-[node name="Lapangan" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lobby_exit"]
+size = Vector2(260, 100)
+
+[node name="Lapangan" type="Node2D" unique_id=297796748]
 script = ExtResource("1_script")
 camera_limits = Rect2i(0, 0, 1920, 720)
 mc_map_bounds = Rect2(140, 240, 1640, 360)
 
-[node name="Map" type="Sprite2D" parent="."]
+[node name="Map" type="Sprite2D" parent="." unique_id=970768047]
 position = Vector2(960, 360)
 texture = ExtResource("2_map")
 
-[node name="MapBounds" type="StaticBody2D" parent="."]
+[node name="MapBounds" type="StaticBody2D" parent="." unique_id=823042798]
 collision_layer = 2
 
-[node name="Top" type="CollisionShape2D" parent="MapBounds"]
-position = Vector2(960, 105)
+[node name="Top" type="CollisionShape2D" parent="MapBounds" unique_id=957592593]
+position = Vector2(400, 105)
 shape = SubResource("RectangleShape2D_wall_top")
 
-[node name="Bottom" type="CollisionShape2D" parent="MapBounds"]
+[node name="TopRight" type="CollisionShape2D" parent="MapBounds" unique_id=568506422]
+position = Vector2(1520, 105)
+shape = SubResource("RectangleShape2D_wall_top_right")
+
+[node name="Bottom" type="CollisionShape2D" parent="MapBounds" unique_id=1109554277]
 position = Vector2(960, 665)
 shape = SubResource("RectangleShape2D_wall_bottom")
 
-[node name="Left" type="CollisionShape2D" parent="MapBounds"]
+[node name="Left" type="CollisionShape2D" parent="MapBounds" unique_id=1277372560]
 position = Vector2(60, 360)
 shape = SubResource("RectangleShape2D_wall_side")
 
-[node name="Right" type="CollisionShape2D" parent="MapBounds"]
+[node name="Right" type="CollisionShape2D" parent="MapBounds" unique_id=883556159]
 position = Vector2(1860, 360)
 shape = SubResource("RectangleShape2D_wall_side")
 
-[node name="MapObjects" type="StaticBody2D" parent="."]
+[node name="MapObjects" type="StaticBody2D" parent="." unique_id=360213503]
 collision_layer = 2
 
-[node name="NoticeBoard" type="CollisionShape2D" parent="MapObjects"]
+[node name="NoticeBoard" type="CollisionShape2D" parent="MapObjects" unique_id=925453649]
 position = Vector2(185, 135)
 shape = SubResource("RectangleShape2D_board")
 
-[node name="TrashBin" type="CollisionShape2D" parent="MapObjects"]
+[node name="TrashBin" type="CollisionShape2D" parent="MapObjects" unique_id=425788847]
 position = Vector2(310, 180)
 shape = SubResource("RectangleShape2D_bin")
 
-[node name="TopLeftBench" type="CollisionShape2D" parent="MapObjects"]
+[node name="TopLeftBench" type="CollisionShape2D" parent="MapObjects" unique_id=2003663105]
 position = Vector2(570, 165)
 shape = SubResource("RectangleShape2D_bench_top")
 
-[node name="TopRightBench" type="CollisionShape2D" parent="MapObjects"]
+[node name="TopRightBench" type="CollisionShape2D" parent="MapObjects" unique_id=633536659]
 position = Vector2(1355, 165)
 shape = SubResource("RectangleShape2D_bench_top")
 
-[node name="BottomLeftBench" type="CollisionShape2D" parent="MapObjects"]
+[node name="BottomLeftBench" type="CollisionShape2D" parent="MapObjects" unique_id=1022955101]
 position = Vector2(485, 620)
 shape = SubResource("RectangleShape2D_bench_bottom")
 
-[node name="BottomRightBench" type="CollisionShape2D" parent="MapObjects"]
+[node name="BottomRightBench" type="CollisionShape2D" parent="MapObjects" unique_id=415106248]
 position = Vector2(1422, 620)
 shape = SubResource("RectangleShape2D_bench_bottom")
 
-[node name="PlantLeft" type="CollisionShape2D" parent="MapObjects"]
+[node name="PlantLeft" type="CollisionShape2D" parent="MapObjects" unique_id=339148427]
 position = Vector2(795, 160)
 shape = SubResource("RectangleShape2D_plant")
 
-[node name="PlantRight" type="CollisionShape2D" parent="MapObjects"]
+[node name="PlantRight" type="CollisionShape2D" parent="MapObjects" unique_id=431901597]
 position = Vector2(1105, 160)
 shape = SubResource("RectangleShape2D_plant")
 
-[node name="TreeBottomLeft" type="CollisionShape2D" parent="MapObjects"]
+[node name="TreeBottomLeft" type="CollisionShape2D" parent="MapObjects" unique_id=1682141025]
 position = Vector2(200, 630)
 shape = SubResource("RectangleShape2D_tree")
 
-[node name="TreeBottomRight" type="CollisionShape2D" parent="MapObjects"]
+[node name="TreeBottomRight" type="CollisionShape2D" parent="MapObjects" unique_id=2065106883]
 position = Vector2(1730, 630)
 shape = SubResource("RectangleShape2D_tree")
 
-[node name="MC" parent="." instance=ExtResource("3_mc")]
-position = Vector2(960, 300)
-scale = Vector2(0.39, 0.39)
+[node name="MC" parent="." unique_id=327608389 instance=ExtResource("3_mc")]
+position = Vector2(960, 575)
+scale = Vector2(0.33, 0.33)
 speed = 200.0
 
-[node name="Staff" parent="." instance=ExtResource("4_staff")]
-position = Vector2(1380, 480)
+[node name="Staff" parent="." unique_id=621047539 instance=ExtResource("4_staff")]
+position = Vector2(1339, 425.00003)
 scale = Vector2(0.45, 0.45)
 
-[node name="PerpusConnector" type="Area2D" parent="."]
-position = Vector2(1830, 420)
+[node name="PerpusConnector" type="Area2D" parent="." unique_id=2095699860]
+position = Vector2(1753, 375)
 collision_layer = 0
-collision_mask = 1
 script = ExtResource("9_connector")
 target_scene = "res://perpus.tscn"
-spawn_position = Vector2(200, 450)
+spawn_position = Vector2(300, 450)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PerpusConnector"]
-shape = SubResource("RectangleShape2D_exit")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PerpusConnector" unique_id=627728306]
+shape = SubResource("RectangleShape2D_side")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="PerpusArrow" type="Sprite2D" parent="PerpusConnector" unique_id=67117862]
+position = Vector2(0, 0.99998474)
+rotation = -3.1304183
+scale = Vector2(0.048, 0.048)
+texture = ExtResource("11_arrow_left")
+script = ExtResource("12_arrow_indicator")
+
+[node name="KelasConnector" type="Area2D" parent="." unique_id=1950939364]
+position = Vector2(167, 375)
+collision_layer = 0
+script = ExtResource("9_connector")
+target_scene = "res://kelas.tscn"
+spawn_position = Vector2(1723, 250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KelasConnector" unique_id=1117542254]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="KelasArrow" type="Sprite2D" parent="KelasConnector" unique_id=1869103562]
+position = Vector2(12.999999, -26.000008)
+rotation = -3.1253471
+scale = Vector2(0.048, 0.048)
+texture = ExtResource("10_arrow_right")
+script = ExtResource("12_arrow_indicator")
+
+[node name="LobbyConnector" type="Area2D" parent="." unique_id=386155691]
+position = Vector2(960, 235)
+collision_layer = 0
+script = ExtResource("9_connector")
+target_scene = "res://test_map.tscn"
+spawn_position = Vector2(1013, 397)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LobbyConnector" unique_id=273771826]
+position = Vector2(-4, -44)
+shape = SubResource("RectangleShape2D_lobby_exit")
+
+[node name="LobbyArrow" type="Sprite2D" parent="LobbyConnector" unique_id=1568978306]
+position = Vector2(-4, -36)
+scale = Vector2(0.048, 0.048)
+texture = ExtResource("13_arrow_up")
+script = ExtResource("12_arrow_indicator")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1631138276]
 zoom = Vector2(0.75, 0.75)
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1093746568]
 
-[node name="Hint" type="Label" parent="UI"]
-offset_left = 24.0
-offset_top = 18.0
-offset_right = 760.0
-offset_bottom = 54.0
+[node name="Hint" type="Label" parent="UI" unique_id=1424136703]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -434.0
+offset_top = -48.0
+offset_right = -24.0
+offset_bottom = -16.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
 text = "Gerak: WASD / Panah   |   E: bicara   |   1-4: jawab   |   Esc: keluar"
+horizontal_alignment = 1
 
-[node name="Info" type="Label" parent="UI"]
+[node name="Info" type="Label" parent="UI" unique_id=1085375664]
+visible = false
 offset_left = 13.0
 offset_top = 230.0
 offset_right = 749.0
@@ -159,58 +221,67 @@ theme_override_font_sizes/font_size = 20
 text = "Posisi MC: (0, 0)
 Kecepatan: 0 px/detik"
 
-[node name="ScorePanel" type="TextureRect" parent="UI"]
-offset_left = 20.0
-offset_top = 60.0
-offset_right = 500.0
-offset_bottom = 220.0
+[node name="ScorePanel" type="TextureRect" parent="UI" unique_id=389483841]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 12.0
+offset_right = 250.0
+offset_bottom = 104.0
+grow_horizontal = 2
 texture = ExtResource("8_score_panel")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="ScorePoints" type="Label" parent="UI/ScorePanel"]
-anchor_left = 0.18
-anchor_top = 0.5
-anchor_right = 0.35
-anchor_bottom = 0.7
-theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 22
+[node name="ScorePoints" type="Label" parent="UI/ScorePanel" unique_id=2051139291]
+layout_mode = 0
+anchor_left = 0.1681
+anchor_top = 0.39
+anchor_right = 0.298
+anchor_bottom = 0.76
+theme_override_colors/font_color = Color(0.29, 0.184, 0.11, 1)
+theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ScoreCoins" type="Label" parent="UI/ScorePanel"]
-anchor_left = 0.51
-anchor_top = 0.5
-anchor_right = 0.68
-anchor_bottom = 0.7
-theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 22
+[node name="ScoreCoins" type="Label" parent="UI/ScorePanel" unique_id=966328580]
+layout_mode = 0
+anchor_left = 0.508
+anchor_top = 0.39
+anchor_right = 0.6341
+anchor_bottom = 0.76
+theme_override_colors/font_color = Color(0.29, 0.184, 0.11, 1)
+theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ScoreEnergy" type="Label" parent="UI/ScorePanel"]
-anchor_left = 0.82
-anchor_top = 0.5
-anchor_right = 0.97
-anchor_bottom = 0.7
-theme_override_colors/font_color = Color(0.2, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 22
+[node name="ScoreEnergy" type="Label" parent="UI/ScorePanel" unique_id=1766290270]
+layout_mode = 0
+anchor_left = 0.8002
+anchor_top = 0.39
+anchor_right = 0.9931
+anchor_bottom = 0.76
+theme_override_colors/font_color = Color(0.29, 0.184, 0.11, 1)
+theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CommandPanel" type="TextureRect" parent="UI"]
+[node name="CommandPanel" type="TextureRect" parent="UI" unique_id=514540963]
 visible = false
+anchors_preset = -1
 anchor_left = 0.1
 anchor_top = 1.0
-anchor_right = 0.59
+anchor_right = 0.5819
 anchor_bottom = 1.0
 offset_top = -138.0
 offset_bottom = -5.0
 texture = ExtResource("6_command_panel")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 5
 
-[node name="SpeakerName" type="Label" parent="UI/CommandPanel"]
+[node name="SpeakerName" type="Label" parent="UI/CommandPanel" unique_id=258835043]
+layout_mode = 0
 anchor_left = 0.01
 anchor_top = 1.0
 anchor_right = 0.33
@@ -224,31 +295,38 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DialogueText" type="Label" parent="UI/CommandPanel"]
-anchor_left = 0.04
+[node name="DialogueText" type="Label" parent="UI/CommandPanel" unique_id=1049617394]
+layout_mode = 0
+anchor_left = 0.06
 anchor_top = 1.0
-anchor_right = 0.97
+anchor_right = 0.94
 anchor_bottom = 1.0
-offset_top = -80.0
-offset_bottom = -7.0
+offset_top = -83.0
+offset_bottom = -22.0
 theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
 theme_override_font_sizes/font_size = 22
-autowrap_mode = 2
 vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="QuestionPanel" type="TextureRect" parent="UI"]
+[node name="QuestionPanel" type="TextureRect" parent="UI" unique_id=2028289485]
 visible = false
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -635.0
-offset_top = 20.0
-offset_right = -65.0
-offset_bottom = 300.0
+anchors_preset = -1
+anchor_left = 0.555
+anchor_top = 0.4
+anchor_right = 0.555
+anchor_bottom = 0.4
+offset_left = -285.0
+offset_top = -140.0
+offset_right = 285.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("7_question_panel")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="QuestionTitle" type="Label" parent="UI/QuestionPanel"]
+[node name="QuestionTitle" type="Label" parent="UI/QuestionPanel" unique_id=338310514]
+layout_mode = 0
 anchor_left = 0.22
 anchor_top = 0.02
 anchor_right = 0.78
@@ -260,72 +338,75 @@ theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="QuestionPrompt" type="Label" parent="UI/QuestionPanel"]
+[node name="QuestionPrompt" type="Label" parent="UI/QuestionPanel" unique_id=923323400]
+layout_mode = 0
 anchor_left = 0.08
 anchor_top = 0.24
 anchor_right = 0.55
 anchor_bottom = 0.76
 theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
 theme_override_font_sizes/font_size = 24
-autowrap_mode = 2
 vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="QuestionFeedback" type="Label" parent="UI/QuestionPanel"]
+[node name="QuestionFeedback" type="Label" parent="UI/QuestionPanel" unique_id=2083299375]
+layout_mode = 0
 anchor_left = 0.08
 anchor_top = 0.77
 anchor_right = 0.55
 anchor_bottom = 0.92
 theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
 theme_override_font_sizes/font_size = 20
-autowrap_mode = 2
 vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="AnswerOption1" type="Button" parent="UI/QuestionPanel"]
+[node name="AnswerOption1" type="Button" parent="UI/QuestionPanel" unique_id=1317947581]
+layout_mode = 0
 anchor_left = 0.59
 anchor_top = 0.27
 anchor_right = 0.92
 anchor_bottom = 0.41
-flat = true
 theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
 theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
 theme_override_font_sizes/font_size = 22
-vertical_alignment = 1
+flat = true
 
-[node name="AnswerOption2" type="Button" parent="UI/QuestionPanel"]
+[node name="AnswerOption2" type="Button" parent="UI/QuestionPanel" unique_id=668210815]
+layout_mode = 0
 anchor_left = 0.59
 anchor_top = 0.43
 anchor_right = 0.92
 anchor_bottom = 0.57
-flat = true
 theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
 theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
 theme_override_font_sizes/font_size = 22
-vertical_alignment = 1
+flat = true
 
-[node name="AnswerOption3" type="Button" parent="UI/QuestionPanel"]
+[node name="AnswerOption3" type="Button" parent="UI/QuestionPanel" unique_id=1424194968]
+layout_mode = 0
 anchor_left = 0.59
 anchor_top = 0.59
 anchor_right = 0.92
 anchor_bottom = 0.73
-flat = true
 theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
 theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
 theme_override_font_sizes/font_size = 22
-vertical_alignment = 1
+flat = true
 
-[node name="AnswerOption4" type="Button" parent="UI/QuestionPanel"]
+[node name="AnswerOption4" type="Button" parent="UI/QuestionPanel" unique_id=1851353948]
+layout_mode = 0
 anchor_left = 0.59
 anchor_top = 0.75
 anchor_right = 0.92
 anchor_bottom = 0.89
-flat = true
 theme_override_colors/font_color = Color(0.18, 0.12, 0.08, 1)
 theme_override_colors/font_hover_color = Color(0.45, 0.2, 0.08, 1)
 theme_override_font_sizes/font_size = 22
-vertical_alignment = 1
+flat = true
 
-[node name="NPCPanel" type="TextureRect" parent="UI"]
+[node name="NPCPanel" type="TextureRect" parent="UI" unique_id=145742030]
 visible = false
+anchors_preset = -1
 anchor_top = 1.0
 anchor_right = 0.1
 anchor_bottom = 1.0
@@ -335,11 +416,12 @@ texture = ExtResource("5_npc_panel")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Portrait" type="TextureRect" parent="UI/NPCPanel"]
+[node name="Portrait" type="TextureRect" parent="UI/NPCPanel" unique_id=1781836338]
+texture_filter = 1
+layout_mode = 0
 anchor_left = 0.14
 anchor_top = 0.2
 anchor_right = 0.86
 anchor_bottom = 0.86
-texture_filter = 1
 expand_mode = 1
 stretch_mode = 6

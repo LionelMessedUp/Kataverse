@@ -1,26 +1,49 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://npc.tscn" id="1_npc"]
-[ext_resource type="Texture2D" path="res://asset/animation/Staff/WALK/tampak depan/CHR_STAFF_tampakdepan_1.png" id="2_staff"]
+[ext_resource type="Texture2D" path="res://asset/animation/Staff/IDLE_centered/frame_idle_1.png" id="2_idle_1"]
+[ext_resource type="Texture2D" path="res://asset/animation/Staff/IDLE_centered/frame_idle_2.png" id="3_idle_2"]
+[ext_resource type="Texture2D" path="res://asset/animation/Staff/IDLE_centered/frame_idle_3.png" id="4_idle_3"]
+[ext_resource type="Texture2D" path="res://asset/animation/Staff/IDLE_centered/frame_idle_4.png" id="5_idle_4"]
+[ext_resource type="Texture2D" path="res://asset/animation/Staff/IDLE_centered/frame_idle_5.png" id="6_idle_5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_staff"]
 animations = [{
 "frames": [{
+"duration": 4.0,
+"texture": ExtResource("2_idle_1")
+}, {
+"duration": 4.0,
+"texture": ExtResource("3_idle_2")
+}, {
 "duration": 1.0,
-"texture": ExtResource("2_staff")
+"texture": ExtResource("4_idle_3")
+}, {
+"duration": 4.0,
+"texture": ExtResource("5_idle_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_idle_5")
 }],
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_staff"]
+radius = 62.4
+height = 273.0
+
 [node name="Staff" instance=ExtResource("1_npc")]
-scale = Vector2(0.65, 0.65)
+scale = Vector2(1, 1)
 npc_name = "Staff"
-dialogue = "Halo! Ada yang bisa saya bantu?"
+dialogue = "lobby ada di atas, perpus ada di kanan, dan kelasmu ada di kiri"
 tint = Color(1, 1, 1, 1)
 
 [node name="AnimatedSprite2D" parent="." index="0"]
-position = Vector2(0, -65)
-scale = Vector2(0.8, 0.8)
+position = Vector2(0, -135.72)
+scale = Vector2(0.72, 0.72)
 sprite_frames = SubResource("SpriteFrames_staff")
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("CapsuleShape2D_staff")
